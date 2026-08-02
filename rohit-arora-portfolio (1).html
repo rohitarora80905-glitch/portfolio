@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Arora — Backend & AI Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#121B2C;
+    --surface-2:#161f33;
+    --surface-hi:#1B2740;
+    --border:#263349;
+    --border-soft:#1D2A40;
+    --text:#E8EDF5;
+    --text-muted:#8A96AC;
+    --text-dim:#5D6A82;
+    --pass:#4FD8C4;
+    --pass-dim:#245049;
+    --flag:#F0A857;
+    --flag-dim:#4A3820;
+    --crit:#E8674F;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--pass-dim);color:var(--pass);}
+
+  /* background grid texture */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    min-height:100vh;
+    position:relative;
+    z-index:1;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    position:sticky;top:0;height:100vh;
+    border-right:1px solid var(--border);
+    background:rgba(11,18,32,0.9);
+    backdrop-filter:blur(8px);
+    padding:32px 28px;
+    display:flex;flex-direction:column;
+    gap:36px;
+  }
+  .brand{
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .brand .tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--pass);
+    text-transform:uppercase;
+  }
+  .brand .name{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .brand .role{
+    font-size:12.5px;
+    color:var(--text-muted);
+    line-height:1.5;
+  }
+
+  nav.stages{display:flex;flex-direction:column;gap:2px;}
+  .stage-link{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 10px;border-radius:6px;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+    border:1px solid transparent;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .stage-link:hover, .stage-link:focus-visible{
+    background:var(--surface-hi);
+    color:var(--text);
+    border-color:var(--border);
+    outline:none;
+  }
+  .stage-link .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--text-dim);
+    flex-shrink:0;
+  }
+  .stage-link.pass .dot{background:var(--pass);box-shadow:0 0 8px var(--pass);}
+
+  .sidebar-footer{
+    margin-top:auto;
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:20px;border-top:1px solid var(--border-soft);
+  }
+  .contact-row{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-mono);font-size:11.5px;
+    color:var(--text-dim);
+  }
+  .contact-row a{color:var(--text-muted);transition:color .15s;}
+  .contact-row a:hover, .contact-row a:focus-visible{color:var(--pass);outline:none;}
+
+  /* MAIN */
+  main{padding:64px 64px 120px;max-width:980px;}
+
+  section{padding-bottom:96px;scroll-margin-top:32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::after{
+    content:'';flex:1;height:1px;background:var(--border-soft);
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;}
+
+  /* HERO */
+  .hero{padding-top:56px;padding-bottom:80px;}
+  .hero h1{
+    font-size:52px;line-height:1.08;
+    max-width:760px;
+  }
+  .hero h1 .accent{color:var(--pass);}
+  .hero p.sub{
+    margin-top:20px;
+    font-size:16.5px;color:var(--text-muted);
+    max-width:580px;
+  }
+  .hero-meta{
+    margin-top:28px;
+    display:flex;gap:24px;flex-wrap:wrap;
+  }
+  .meta-chip{
+    font-family:var(--font-mono);font-size:12px;color:var(--text-muted);
+    display:flex;align-items:center;gap:7px;
+  }
+  .meta-chip svg{width:13px;height:13px;stroke:var(--text-dim);}
+
+  /* terminal ticker */
+  .terminal{
+    margin-top:40px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    max-width:640px;
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;
+    border-bottom:1px solid var(--border-soft);
+    background:var(--surface-2,#161f33);
+  }
+  .terminal-bar span{width:9px;height:9px;border-radius:50%;background:var(--border);}
+  .terminal-bar .label{
+    margin-left:8px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);
+  }
+  .terminal-body{
+    padding:16px 18px;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    line-height:2;
+    min-height:170px;
+  }
+  .terminal-body .ln{opacity:0;animation:fadeIn .4s ease forwards;}
+  .terminal-body .ok{color:var(--pass);}
+  .terminal-body .flagcol{color:var(--flag);}
+  .terminal-body .muted{color:var(--text-dim);}
+  .cursor{display:inline-block;width:7px;height:13px;background:var(--pass);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes fadeIn{to{opacity:1;}}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* PIPELINE / EXPERIENCE */
+  .pipe-item{
+    position:relative;
+    padding-left:32px;
+    padding-bottom:40px;
+    border-left:1px solid var(--border);
+    margin-left:6px;
+  }
+  .pipe-item:last-child{border-color:transparent;padding-bottom:0;}
+  .pipe-item::before{
+    content:'';position:absolute;left:-5px;top:2px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--pass);box-shadow:0 0 0 4px var(--pass-dim);
+  }
+  .pipe-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+  .pipe-head h3{font-size:19px;}
+  .pipe-head .period{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);}
+  .pipe-org{color:var(--pass);font-size:13.5px;font-weight:500;margin-top:2px;}
+  .pipe-loc{color:var(--text-dim);font-size:12.5px;margin-left:8px;}
+  .pipe-item ul{margin-top:14px;padding-left:18px;display:flex;flex-direction:column;gap:9px;}
+  .pipe-item li{font-size:14px;color:var(--text-muted);}
+  .pipe-item li::marker{color:var(--text-dim);}
+  .pipe-item li b{color:var(--text);font-weight:500;}
+
+  /* PROJECTS */
+  .project-grid{display:flex;flex-direction:column;gap:18px;}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px 28px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:#33445f;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .card h3{font-size:18px;}
+  .status-pill{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+    padding:4px 9px;border-radius:20px;
+    border:1px solid var(--pass-dim);color:var(--pass);
+    white-space:nowrap;
+    display:flex;align-items:center;gap:6px;
+  }
+  .status-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--pass);}
+  .card-desc{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .card-desc li{font-size:13.7px;color:var(--text-muted);list-style:none;padding-left:16px;position:relative;}
+  .card-desc li::before{content:'›';position:absolute;left:0;color:var(--text-dim);}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{
+    font-family:var(--font-mono);font-size:10.5px;
+    padding:4px 9px;border-radius:5px;
+    background:var(--surface-hi);color:var(--text-muted);
+    border:1px solid var(--border-soft);
+  }
+  .card-links{margin-top:16px;display:flex;gap:16px;}
+  .card-links a{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);
+    border-bottom:1px dashed var(--border);
+    padding-bottom:1px;
+  }
+  .card-links a:hover, .card-links a:focus-visible{color:var(--pass);border-color:var(--pass);outline:none;}
+
+  /* SKILLS */
+  .skill-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  }
+  .skill-block{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:18px 20px;
+  }
+  .skill-block h4{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--flag);margin-bottom:10px;
+  }
+  .skill-block .items{font-size:13px;color:var(--text-muted);line-height:1.8;}
+
+  /* EDUCATION */
+  .edu-card{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:24px 28px;flex-wrap:wrap;gap:12px;
+  }
+  .edu-card h3{font-size:17px;}
+  .edu-card .school{color:var(--pass);font-size:13.5px;margin-top:4px;}
+  .edu-card .meta{color:var(--text-dim);font-size:12.5px;margin-top:2px;font-family:var(--font-mono);}
+  .cgpa{
+    font-family:var(--font-mono);text-align:right;
+  }
+  .cgpa .num{font-size:26px;color:var(--pass);font-weight:600;}
+  .cgpa .lbl{font-size:10.5px;color:var(--text-dim);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* FOOTER / CONTACT */
+  footer{
+    border-top:1px solid var(--border);
+    padding:48px 64px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    position:relative;z-index:1;
+  }
+  footer .fmono{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+  footer .links{display:flex;gap:20px;}
+  footer a{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
+  footer a:hover, a:focus-visible{color:var(--pass);outline:none;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--pass);outline-offset:2px;}
+
+  /* ---- reveal-on-scroll ---- */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .stagger .reveal:nth-child(1){transition-delay:0s;}
+  .stagger .reveal:nth-child(2){transition-delay:.08s;}
+  .stagger .reveal:nth-child(3){transition-delay:.16s;}
+  .stagger .reveal:nth-child(4){transition-delay:.24s;}
+  .stagger .reveal:nth-child(5){transition-delay:.32s;}
+
+  /* ---- hero entrance ---- */
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .hero .eyebrow{animation:riseIn .6s ease both;}
+  .hero h1{animation:riseIn .7s ease .08s both;}
+  .hero p.sub{animation:riseIn .7s ease .16s both;}
+  .hero-meta{animation:riseIn .7s ease .24s both;}
+  .terminal{animation:riseIn .7s ease .32s both;}
+
+  /* ---- ambient status dot pulse ---- */
+  @keyframes pulseDot{
+    0%,100%{box-shadow:0 0 0 0 rgba(79,216,196,.55);}
+    50%{box-shadow:0 0 0 5px rgba(79,216,196,0);}
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px;height:6px;border-radius:50%;
+    background:var(--pass);
+    display:inline-block;
+    animation:pulseDot 2.2s ease-in-out infinite;
+    flex-shrink:0;
+  }
+  .status-pill::before{animation:pulseDot 2.4s ease-in-out infinite;}
+  .stage-link.pass .dot{animation:pulseDot 2.6s ease-in-out infinite;}
+
+  /* ---- micro-interactions ---- */
+  .card{
+    transform:translateY(0);
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 32px -18px rgba(0,0,0,.6);
+  }
+  .card h3{transition:color .2s ease;}
+  .card:hover h3{color:var(--pass);}
+
+  .pipe-item::before{transition:box-shadow .3s ease, transform .3s ease;}
+  .pipe-item:hover::before{transform:scale(1.3);box-shadow:0 0 0 6px var(--pass-dim);}
+
+  .stage-link{position:relative;overflow:hidden;}
+  .stage-link::after{
+    content:'';position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:var(--pass);transition:width .25s ease;
+  }
+  .stage-link:hover::after, .stage-link:focus-visible::after{width:100%;}
+
+  .edu-card{transition:border-color .2s ease, transform .2s ease;}
+  .edu-card:hover{border-color:#33445f;transform:translateY(-2px);}
+
+  .skill-block{transition:border-color .2s ease, transform .2s ease;}
+  .skill-block:hover{border-color:#33445f;transform:translateY(-2px);}
+
+  .tag{transition:border-color .2s ease, color .2s ease;}
+  .card:hover .tag{border-color:var(--border);}
+
+  footer a, .card-links a{position:relative;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .hero .eyebrow, .hero h1, .hero p.sub, .hero-meta, .terminal{animation:none;opacity:1;transform:none;}
+    .eyebrow::before, .status-pill::before, .stage-link.pass .dot{animation:none;}
+    .card:hover, .edu-card:hover, .skill-block:hover{transform:none;}
+  }
+
+  /* mobile */
+  .menu-toggle{display:none;}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;}
+    .sidebar{
+      position:relative;height:auto;
+      flex-direction:row;align-items:center;justify-content:space-between;
+      padding:18px 20px;
+    }
+    nav.stages, .sidebar-footer{display:none;}
+    main{padding:40px 22px 90px;}
+    .hero h1{font-size:34px;}
+    .skill-grid{grid-template-columns:1fr;}
+    footer{padding:32px 22px;flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="tag">pipeline://rohit-arora</span>
+      <span class="name">Rohit Arora</span>
+      <span class="role">Backend &amp; AI Systems Engineer — clinical NLP, RAG, LLM infrastructure</span>
+    </div>
+
+    <nav class="stages" aria-label="Section navigation">
+      <a class="stage-link pass" href="#experience"><span class="dot"></span>01 · experience</a>
+      <a class="stage-link pass" href="#projects"><span class="dot"></span>02 · projects</a>
+      <a class="stage-link pass" href="#skills"><span class="dot"></span>03 · skills</a>
+      <a class="stage-link pass" href="#education"><span class="dot"></span>04 · education</a>
+      <a class="stage-link pass" href="#contact"><span class="dot"></span>05 · contact</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="contact-row"><span>location</span><span>Sri Ganganagar, RJ</span></div>
+      <div class="contact-row"><span>email</span><a href="mailto:rohitarora80905@gmail.com">rohitarora80905@gmail.com</a></div>
+      <div class="contact-row"><span>phone</span><span>+91 87697 37090</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="eyebrow">status: all systems verified</div>
+      <h1>Engineering pipelines that turn <span class="accent">messy clinical language</span> into structured, trustworthy output.</h1>
+      <p class="sub">B.Tech CSE (Data Science) at VIT Vellore, CGPA 9.13. Currently building backend systems for clinical transcription correction and retrieval-augmented question answering over regulatory and pharma documents — with a running theme of hallucination-resistant, source-grounded LLM output.</p>
+
+      <div class="hero-meta">
+        <span class="meta-chip">Python · FastAPI · LLM Infra</span>
+        <span class="meta-chip">RAG · FAISS · Qdrant</span>
+        <span class="meta-chip">Groq · Ollama · Hugging Face</span>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Simulated terminal log of pipeline run showing name resolution, hallucination checks, and RAG retrieval, all passing.">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <span class="label">pipeline_run.log</span>
+        </div>
+        <div class="terminal-body" id="termBody"></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="eyebrow">01 · experience</div>
+
+      <div class="pipe-item reveal">
+        <div class="pipe-head">
+          <div>
+            <h3>Backend Developer <span class="pipe-loc">· Remote</span></h3>
+            <div class="pipe-org">iSignTech</div>
+          </div>
+          <span class="period">Feb 2026 — Present</span>
+        </div>
+        <ul>
+          <li>Built the <b>Python/FastAPI backend</b> for a clinical-CMS transcription pipeline that auto-corrects nurse speech-to-text notes across progress notes, staff handovers, injury and custom records, running each document through a multi-stage background pipeline over MongoDB.</li>
+          <li>Designed a <b>6-stage NLP correction pipeline</b> — LLM name detection, fuzzy/phonetic resolution, placeholder allocation, transcript substitution, deterministic normalisation, and a final rewrite/extraction pass — backed by a self-hosted Ollama LLM with JSON-constrained decoding and a deterministic post-LLM output guard.</li>
+          <li>Designed a layered clinical context-dictionary (CMS &gt; NursingHome &gt; Template) with a freeze/unfreeze mechanism, gated by an <b>Admin-review workflow</b> that vets nurse-submitted corrections before they reach the live dictionary.</li>
+          <li>Engineered a <b>phonetic name-resolution engine</b> (RapidFuzz + Jellyfish Soundex/Metaphone) with tie-refusal and human-review routing, reliably handling Malayalam-accented English speech.</li>
+        </ul>
+      </div>
+
+      <div class="pipe-item reveal">
+        <div class="pipe-head">
+          <div>
+            <h3>Research Intern — Clinical Document Intelligence <span class="pipe-loc">· Remote</span></h3>
+            <div class="pipe-org">Agilisium Consulting India Pvt. Ltd.</div>
+          </div>
+          <span class="period">May 2026 — Jul 2026</span>
+        </div>
+        <ul>
+          <li>Built a <b>RAG-based Clinical Document Intelligence System</b> enabling natural-language querying over pharma/clinical PDFs — FDA approvals, PubMed papers, ClinicalTrials.gov summaries — aligned with Agilisium's GenAI suite for Life Sciences.</li>
+          <li>Engineered an ingestion pipeline with <b>PyMuPDF and pdfplumber</b>, semantic chunking, sentence-transformer embeddings, and a <b>FAISS</b> vector store for high-precision retrieval.</li>
+          <li>Integrated LLM answer generation via Ollama (LLaMA 3, Mistral, Gemma) and Groq (GPT-OSS-120B), with prompt engineering for source-grounded, hallucination-resistant responses.</li>
+          <li>Deployed a FastAPI backend with a custom chat UI on Hugging Face Spaces; evaluated retrieval quality using <b>RAGAS metrics</b>.</li>
+        </ul>
+      </div>
+
+      <div class="pipe-item reveal">
+        <div class="pipe-head">
+          <div>
+            <h3>Independent / Hackathon Projects <span class="pipe-loc">· Vellore, India</span></h3>
+            <div class="pipe-org">Self-directed</div>
+          </div>
+          <span class="period">Jan 2025 — Jul 2025</span>
+        </div>
+        <ul>
+          <li>Automated large portions of the DevOps workflow, cutting manual effort by roughly <b>70%</b> through AI-driven pipelines using LLMs and reinforcement learning.</li>
+          <li>Deployed and maintained <b>9 production-grade cloud applications</b> on Vercel with high availability.</li>
+          <li>Accelerated the development lifecycle by around <b>40%</b> with a modular full-stack architecture across React, FastAPI, and Streamlit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="eyebrow">02 · projects</div>
+      <div class="project-grid stagger">
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3>Clinical Transcription Correction Pipeline</h3>
+            <span class="status-pill">verified</span>
+          </div>
+          <ul class="card-desc">
+            <li>5-layer NLP pipeline — structural parsing, phonetic/fuzzy entity resolution, LLM-powered rewrite, hallucination detection, and deterministic normalisation — for real-world clinical speech transcripts.</li>
+            <li>Custom accent normaliser for Malayalam-accented English plus a CSV-driven medical-term pre-pass that intercepts phonetic misreads before LLM inference.</li>
+            <li>Two-pass hallucination detection (rule-based slot-check + Groq LLaMA 3.3 70B semantic scoring) with an adaptive learning store for supervised rule promotion.</li>
+            <li>Human-in-the-loop terminal reviewer with colour-coded summaries, a multiline editor, and a full per-layer audit trail written to timestamped CSV.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Groq LLaMA 3.3 70B</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+          </div>
+          <div class="card-links"><a href="https://github.com/rohitarora80905-glitch/Clinical-Transcription-correction-pipeline" target="_blank" rel="noopener">source ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3>Clinical Document Intelligence System</h3>
+            <span class="status-pill">verified</span>
+          </div>
+          <ul class="card-desc">
+            <li>RAG system for natural-language querying over clinical and regulatory PDFs — FDA approvals, PubMed papers, ClinicalTrials.gov — aligned with Agilisium's Life Sciences GenAI suite.</li>
+            <li>End-to-end ingestion with PyMuPDF/pdfplumber, semantic chunking, sentence-transformer embeddings, and a FAISS vector store.</li>
+            <li>Answer generation via Groq (GPT-OSS-120B) and Ollama, with every answer cited back to its source document.</li>
+            <li>FastAPI backend with a single-page chat UI on Hugging Face Spaces; precision and faithfulness quantified with RAGAS.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence-Transformers</span><span class="tag">RAGAS</span>
+          </div>
+          <div class="card-links"><a href="https://github.com/rohitarora80905-glitch/Clinical-Document-Intelligence" target="_blank" rel="noopener">source ↗</a><a href="https://huggingface.co/spaces/RohitArora80905/claramed-clinical-intelligence" target="_blank" rel="noopener">live demo ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3>RAG Chatbot SaaS Platform</h3>
+            <span class="status-pill">verified</span>
+          </div>
+          <ul class="card-desc">
+            <li>Multi-tenant, white-label RAG chatbot SaaS — clients create branded chatbots, upload PDF/DOCX/TXT knowledge bases, and embed a live chat widget via a single script tag.</li>
+            <li>Per-chatbot Qdrant vector collection for tenant isolation, retrieving top-k chunks by cosine similarity, answers generated via Groq (LLaMA 3.1).</li>
+            <li>FastAPI backend with JWT auth and bcrypt hashing over PostgreSQL (SQLAlchemy + Alembic); public no-auth chat endpoint with per-message confidence scores.</li>
+            <li>React (Vite + Tailwind) dashboard for chatbot management and analytics; full stack dockerised across PostgreSQL, Qdrant, Redis, API, and Nginx.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span>
+          </div>
+          <div class="card-links"><a href="https://github.com/rohitarora80905-glitch/rag_chatbot" target="_blank" rel="noopener">source ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3>Stock Price Prediction — LSTM + Attention</h3>
+            <span class="status-pill">verified</span>
+          </div>
+          <ul class="card-desc">
+            <li>End-to-end forecasting pipeline using a stacked LSTM with temporal attention over OHLCV time series.</li>
+            <li>Feature-rich datasets combining RSI, MACD, Bollinger Bands, and moving-average crossover signals.</li>
+            <li>Modular training/inference pipelines with early stopping, LR scheduling, and reusable scalers for stability.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">TensorFlow/Keras</span><span class="tag">LSTM</span><span class="tag">yfinance</span>
+          </div>
+          <div class="card-links"><a href="https://github.com/rohitarora80905-glitch/stock-predictor" target="_blank" rel="noopener">source ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3>AutoGuard AI</h3>
+            <span class="status-pill">verified</span>
+          </div>
+          <ul class="card-desc">
+            <li>Autonomous pull-request governance system that reviews, judges, and auto-fixes code end-to-end without human intervention.</li>
+            <li>LLM-driven code review that learns from historical merge outcomes to improve decision accuracy over time.</li>
+            <li>Deployment control pipeline gating production releases on AI-assessed code quality and test coverage.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">LLM APIs</span><span class="tag">Docker</span><span class="tag">GitHub</span>
+          </div>
+          <div class="card-links"><a href="https://github.com/ADITYACHHABRA1707/autoguard-ai" target="_blank" rel="noopener">source ↗</a></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="eyebrow">03 · skills</div>
+      <div class="skill-grid stagger">
+        <div class="skill-block reveal">
+          <h4>Languages</h4>
+          <div class="items">Python, C++, JavaScript, R</div>
+        </div>
+        <div class="skill-block reveal">
+          <h4>LLM &amp; RAG</h4>
+          <div class="items">Groq (LLaMA 3.1-8B, 3.3-70B, GPT-OSS-120B/20B), Ollama, Hugging Face, Prompt Engineering, RAG</div>
+        </div>
+        <div class="skill-block reveal">
+          <h4>Backend &amp; Infra</h4>
+          <div class="items">FastAPI, Flask, Node.js, Express, Docker, REST APIs</div>
+        </div>
+        <div class="skill-block reveal">
+          <h4>Data &amp; Vector Stores</h4>
+          <div class="items">FAISS, Qdrant, MySQL, MongoDB, PostgreSQL</div>
+        </div>
+        <div class="skill-block reveal">
+          <h4>ML &amp; Data Science</h4>
+          <div class="items">TensorFlow, Keras, NumPy, Pandas, Scikit-learn, OpenCV, Plotly, Matplotlib</div>
+        </div>
+        <div class="skill-block reveal">
+          <h4>Core CS</h4>
+          <div class="items">DSA, OOPS, Operating Systems, DBMS, Computer Networks, Git/GitHub</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" style="padding-bottom:0;">
+      <div class="eyebrow">04 · education</div>
+      <div class="edu-card reveal">
+        <div>
+          <h3>Bachelor of Technology, Computer Science Engineering</h3>
+          <div class="school">Vellore Institute of Technology — Specialization: Data Science</div>
+          <div class="meta">Vellore, Tamil Nadu · 2024 – 2028</div>
+        </div>
+        <div class="cgpa">
+          <div class="num">9.13</div>
+          <div class="lbl">CGPA</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <span class="fmono">// end of pipeline_run — reach out to start a new run</span>
+  <div class="links">
+    <a href="mailto:rohitarora80905@gmail.com">email</a>
+    <a href="https://github.com/rohitarora80905-glitch" target="_blank" rel="noopener">github</a>
+    <a href="https://www.linkedin.com/in/rohit-arora-a053873b8" target="_blank" rel="noopener">linkedin</a>
+  </div>
+</footer>
+
+<script>
+  const lines = [
+    { text: '[stage 1/6] parsing transcript…', cls: 'muted' },
+    { text: '[stage 2/6] phonetic name resolution — PASS', cls: 'ok' },
+    { text: '[stage 3/6] context-dictionary lookup — PASS', cls: 'ok' },
+    { text: '[stage 4/6] LLM rewrite (Groq · LLaMA 3.3 70B)…', cls: 'muted' },
+    { text: '[stage 5/6] hallucination check — 0 flags', cls: 'ok' },
+    { text: '[stage 6/6] RAG citation grounding — PASS', cls: 'ok' },
+    { text: 'audit trail written → run_2026.csv', cls: 'flagcol' },
+  ];
+  const body = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic(){
+    body.innerHTML = lines.map(l => `<div class="ln ${l.cls}" style="opacity:1">${l.text}</div>`).join('') + '<span class="cursor"></span>';
+  }
+
+  if(reduceMotion){
+    renderStatic();
+  } else {
+    let i = 0;
+    function next(){
+      if(i >= lines.length){
+        const c = document.createElement('span');
+        c.className = 'cursor';
+        body.appendChild(c);
+        return;
+      }
+      const div = document.createElement('div');
+      div.className = 'ln ' + lines[i].cls;
+      div.textContent = lines[i].text;
+      body.appendChild(div);
+      i++;
+      setTimeout(next, 420);
+    }
+    next();
+  }
+
+  // scroll-triggered reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // active-section highlight in sidebar nav
+  const navLinks = document.querySelectorAll('.stage-link');
+  const sections = ['experience','projects','skills','education','contact']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          navLinks.forEach(l => l.style.background = '');
+          const match = document.querySelector(`.stage-link[href="#${entry.target.id}"]`);
+          if(match) match.style.background = 'var(--surface-hi)';
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+    sections.forEach(s => navObserver.observe(s));
+  }
+</script>
+
+</body>
+</html>
