@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rohit Arora | AI/ML Engineer</title>
-<meta name="description" content="Rohit Arora is an AI/ML engineer building speech, LLM and document-AI systems: clinical transcription pipelines, an AI interview engine, part-grading AI and two patents filed.">
+<title>Rohit Arora | Software Engineer · AI/ML</title>
+<meta name="description" content="Rohit Arora is a software engineer with AI/ML at the core: clinical speech pipelines, an AI interview engine, part-grading AI, a compiler and a real-time audio stack. Two patents filed.">
 <meta name="theme-color" content="#060606">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rohit Arora | AI/ML Engineer">
-<meta property="og:description" content="Speech, LLM and document-AI systems, measured before they ship.">
+<meta property="og:title" content="Rohit Arora | Software Engineer · AI/ML">
+<meta property="og:description" content="I build it. Then I prove it. AI/ML systems, backends and the layers under them.">
 <meta property="og:image" content="https://rohitarora80905-glitch.github.io/portfolio/pfp.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='27' fill='%23ff6a00'%3ERA%3C/text%3E%3C/svg%3E">
 <!-- Adds the "js" class that switches the animations on. If the main script has not started within 5 s, the class is removed again so the page shows as plain static content. -->
@@ -169,7 +169,7 @@ html:not(.js) .pre{display:none}
 .hero__cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
 .dl-short{display:none}
 .hero__social{margin-top:30px;display:flex;align-items:center;gap:10px}
-.hero__social span{font:500 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-right:6px}
+.hero__social>span{font:500 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-right:6px}
 
 .hero__visual{position:relative;display:flex;justify-content:flex-end}
 .portrait{position:relative;width:min(420px,100%);aspect-ratio:4/5;transition:transform .7s var(--ease);transform-style:preserve-3d}
@@ -486,6 +486,234 @@ section{position:relative}
 .toast{position:fixed;left:50%;bottom:30px;z-index:9500;transform:translate(-50%,30px);padding:12px 20px;border-radius:999px;background:var(--grad);color:#0a0a0a;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
+
+/* =====================================================================
+   VERSION 2 ADDITIONS
+   ===================================================================== */
+/* ---- hero ---- */
+.hero__gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+.is-ready .hero__gl{opacity:1}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 12px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:'';flex:none;width:34px;height:1px;background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.eyebrow b{color:var(--amber);font-weight:600}
+.eyebrow i{width:4px;height:4px;border-radius:1px;background:var(--dim);transform:rotate(45deg)}
+.btn--text{height:auto;padding:6px 2px;border-radius:8px;font-size:14px;font-weight:700;color:var(--amber);gap:8px;overflow:visible}
+.btn--text svg{width:16px;height:16px}
+.btn--text span{border-bottom:1px solid rgba(255,180,84,.45);padding-bottom:2px;transition:border-color .3s}
+.btn--text:hover span{border-color:var(--amber)}
+.btn--text:hover svg{transform:scale(1.18) rotate(-8deg)}
+
+/* ---- cursor label ---- */
+.cur-ring::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font:700 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;opacity:0;transition:opacity .25s}
+.cur-ring.has-label{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--grad);border-color:transparent}
+.cur-ring.has-label::after{opacity:1}
+.spark{position:fixed;z-index:9600;width:7px;height:7px;border-radius:2px;background:var(--grad);pointer-events:none}
+
+/* ---- impact: cards that flip to show how the number was measured ---- */
+.stat.flip{padding:0;border:0;background:none;perspective:1500px;border-radius:26px;cursor:pointer}
+.flip__in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.is-flipped .flip__in{transform:rotateY(180deg)}
+.flip__face{grid-area:1/1;min-width:0;display:flex;flex-direction:column;padding:30px 26px 22px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.008)),var(--panel);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip__back{transform:rotateY(180deg);border-color:rgba(255,106,0,.4);background:radial-gradient(130% 90% at 0% 0%,rgba(255,106,0,.2),transparent 62%),#0d0d0d}
+.flip__k{font:600 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.flip__back p{margin:12px 0 16px;font-size:14.2px;line-height:1.6;color:var(--muted)}
+.flip__back p b{color:var(--ink);font-weight:600}
+.flip__btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding-top:14px;width:100%;border-top:1px dashed var(--line-2);font:600 10.5px var(--f-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);text-align:left;transition:color .3s}
+.flip__btn svg{width:14px;height:14px;flex:none;transition:transform .6s var(--ease)}
+.flip:hover .flip__btn{color:var(--amber)}
+.flip:hover .flip__btn svg{transform:rotate(180deg)}
+.stat .stat__src{margin-top:0;padding-top:0;border-top:0;margin-bottom:14px}
+html:not(.js) .flip__in{display:block;transform:none}
+html:not(.js) .flip__back{transform:none;margin-top:10px}
+html:not(.js) .flip__btn{display:none}
+
+/* ---- why me ---- */
+.edge{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(34px,5vw,60px)}
+.ec{position:relative;grid-column:span 4;min-width:0;padding:clamp(22px,2.4vw,30px);border:1px solid var(--line);border-radius:28px;background:var(--panel);display:flex;flex-direction:column;gap:14px;transition:transform .6s var(--ease)}
+.ec:hover{transform:translateY(-6px)}
+.ec--a{grid-column:span 7}
+.ec--b{grid-column:span 5}
+.ec--wide{grid-column:span 12}
+.ec__no{display:flex;align-items:center;gap:10px;font:600 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.ec__no::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.ec h3{font:700 clamp(23px,2.35vw,31px)/1.08 var(--f-display);letter-spacing:-.03em}
+.ec h3 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ec p{color:var(--muted);font-size:15px;line-height:1.63}
+.ec p b{color:var(--ink);font-weight:600}
+.ec .term{margin-top:6px;border-radius:18px;box-shadow:none}
+.ec__foot{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.ev{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);font:500 11.5px var(--f-mono);letter-spacing:.03em;color:var(--muted);transition:color .3s,border-color .3s,background .3s,transform .35s var(--ease)}
+.ev svg{width:12px;height:12px}
+a.ev:hover{color:#0a0a0a;background:var(--grad);border-color:transparent;transform:translateY(-2px)}
+/* depth diagram: how far below the API the work goes */
+.depth{display:grid;gap:6px;margin-top:4px}
+.depth span{position:relative;display:flex;justify-content:space-between;gap:12px;padding:9px 13px;border-radius:11px;border:1px solid var(--line);font:500 11.5px var(--f-mono);color:var(--dim);overflow:hidden}
+.depth span b{font-weight:500;color:var(--muted)}
+.depth span::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,106,0,.3),rgba(255,106,0,.04));opacity:0;animation:depthOn 6s linear infinite;animation-delay:calc(var(--i)*1.2s)}
+.depth span>*{position:relative}
+@keyframes depthOn{0%,3%{opacity:0}8%,22%{opacity:1}30%,100%{opacity:0}}
+/* refusal chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px;font:500 11.5px var(--f-mono)}
+.chain span{padding:7px 11px;border-radius:9px;border:1px solid var(--line);color:var(--muted);animation:chainOn 5.2s linear infinite;animation-delay:calc(var(--i)*.75s)}
+.chain i{color:var(--dim);font-style:normal}
+.chain .no{color:#0a0a0a;background:var(--grad);border-color:transparent;font-weight:600;animation:none}
+@keyframes chainOn{0%,4%{border-color:var(--line);color:var(--muted)}9%,26%{border-color:var(--orange);color:var(--amber)}34%,100%{border-color:var(--line);color:var(--muted)}}
+/* honesty stamps */
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.stamps span{padding:7px 12px;border-radius:8px;border:1px dashed rgba(255,180,84,.55);font:600 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);transform:rotate(var(--r,0deg))}
+/* roles */
+.roles{display:grid;gap:0;margin-top:2px;border-top:1px solid var(--line)}
+.roles div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.roles b{font-weight:600;color:var(--ink)}
+.roles span{font:500 11px var(--f-mono);letter-spacing:.06em;color:var(--dim);text-align:right}
+/* range */
+.range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:6px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.range div{background:#0c0c0c;padding:16px 18px;transition:background .4s}
+.range div:hover{background:#131313}
+.range b{display:flex;align-items:center;gap:8px;font:700 15.5px var(--f-display);letter-spacing:-.01em}
+.range b i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.range .core b i{width:8px;height:8px;background:var(--amber);box-shadow:0 0 14px var(--amber)}
+.range span{display:block;margin-top:6px;font-size:13.3px;line-height:1.5;color:var(--muted)}
+.range small{display:inline-block;margin-left:2px;font:600 9.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;background:var(--grad);padding:2px 7px;border-radius:5px}
+
+/* ---- playground ---- */
+html:not(.js) #lab{display:none}
+.lab{border:1px solid var(--line-2);border-radius:30px;background:#0b0b0b;overflow:hidden;box-shadow:0 50px 120px -70px rgba(255,106,0,.6)}
+.lab__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.lab__tab{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:20px 24px;text-align:left;font:700 17px/1.2 var(--f-display);letter-spacing:-.02em;color:var(--muted);border-right:1px solid var(--line);transition:color .3s,background .3s}
+.lab__tab:last-child{border-right:0}
+.lab__tab b{grid-row:span 2;font:600 11px var(--f-mono);letter-spacing:.16em;color:var(--dim);transition:color .3s}
+.lab__tab small{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;color:var(--dim);margin-top:3px}
+.lab__tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.lab__tab:hover{color:var(--ink)}
+.lab__tab.is-on{color:var(--ink);background:linear-gradient(180deg,rgba(255,106,0,.1),transparent)}
+.lab__tab.is-on b{color:var(--orange)}
+.lab__tab.is-on::after{transform:scaleX(1)}
+.lab__pan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);padding:clamp(22px,3vw,40px)}
+.lab__pan[hidden]{display:none}
+.lab__pan.is-on{animation:panIn .6s var(--ease)}
+@keyframes panIn{from{opacity:0;transform:translateY(14px)}}
+.lab__h{font:700 clamp(20px,2vw,26px)/1.15 var(--f-display);letter-spacing:-.025em}
+.lab__p{margin-top:10px;color:var(--muted);font-size:14.8px;line-height:1.62}
+.lab__label{display:block;margin:20px 0 9px;font:600 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.lab__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lab__chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);font:500 12px var(--f-mono);color:var(--muted);transition:color .3s,border-color .3s,background .3s,transform .35s var(--ease)}
+.lab__chip:hover{color:var(--amber);border-color:var(--orange);background:rgba(255,106,0,.08);transform:translateY(-2px)}
+.lab__note{margin-top:16px;font:500 11.5px/1.6 var(--f-mono);color:var(--dim)}
+.lab input[type=text],.lab textarea{width:100%;min-width:0;background:#060606;color:var(--ink);border:1px solid var(--line-2);border-radius:14px;font:500 15px var(--f-mono);outline:0;transition:border-color .3s,box-shadow .3s}
+.lab input[type=text]:focus,.lab textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,106,0,.14)}
+.has-cursor .lab input,.has-cursor .lab textarea{cursor:text}
+/* resolver */
+.rzp__in{display:flex;gap:10px}
+.rzp__in input{height:48px;padding:0 16px}
+.rzp__in .btn{height:48px;flex:none}
+.rzp__roster{display:flex;flex-wrap:wrap;gap:6px}
+.rzp__roster li{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12.8px;color:var(--muted);transition:color .4s,border-color .4s,background .4s}
+.rzp__roster li.is-hit{color:#0a0a0a;background:var(--grad);border-color:transparent;font-weight:700}
+.rzp__roster li.is-close{color:var(--amber);border-color:var(--orange)}
+.ladder{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ladder li{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .35s,background .35s,opacity .35s,transform .45s var(--ease)}
+.ladder b{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 12px var(--f-mono);color:var(--dim);background:rgba(255,255,255,.05);transition:background .35s,color .35s}
+.ladder span{font-weight:600;font-size:14.5px}
+.ladder em{display:block;font:500 11.5px/1.45 var(--f-mono);font-style:normal;color:var(--dim);min-height:1.45em}
+.ladder li.is-pass{opacity:.55}
+.ladder li.is-pass b{color:var(--muted)}
+.ladder li.is-hit{border-color:var(--orange);background:rgba(255,106,0,.12);transform:translateX(6px);box-shadow:0 0 34px -10px var(--orange)}
+.ladder li.is-hit b,.ladder li.is-refuse b{color:#0a0a0a;background:var(--grad)}
+.ladder li.is-refuse{border-color:var(--amber);border-style:dashed;background:rgba(255,180,84,.08);transform:translateX(6px)}
+.rzp__out{margin-top:14px;min-height:152px;padding:18px 20px;border-radius:18px;border:1px solid var(--line-2);background:#060606;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.rzp__out.is-hit{border-color:var(--orange);background:radial-gradient(120% 140% at 0% 0%,rgba(255,106,0,.2),transparent 62%),#060606}
+.rzp__out.is-refuse{border-style:dashed;border-color:var(--amber)}
+.rzp__tag{font:600 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.rzp__out strong{font:700 clamp(24px,2.6vw,34px)/1.1 var(--f-display);letter-spacing:-.03em;word-break:break-word}
+.rzp__out.is-refuse strong{font-family:var(--f-mono);font-size:clamp(20px,2.2vw,26px);letter-spacing:0;color:var(--amber)}
+.rzp__out p{font-size:13.8px;line-height:1.55;color:var(--muted)}
+.rzp__hint{font:500 12.5px var(--f-mono);color:var(--dim)}
+/* cadence */
+.cdp__ed{position:relative}
+.cdp__ed textarea{display:block;height:250px;padding:16px 18px;font-size:13.2px;line-height:1.75;resize:vertical;white-space:pre;overflow:auto;tab-size:2}
+.cdp__bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.cdp__bar .btn{height:46px}
+.cdp__bar .btn .eqi{display:flex;align-items:flex-end;gap:2px;height:14px}
+.cdp__bar .btn .eqi i{width:3px;height:100%;border-radius:1px;background:currentColor;transform-origin:bottom;transform:scaleY(.35)}
+.btn.is-playing .eqi i{animation:eq .7s ease-in-out infinite}
+.btn.is-playing .eqi i:nth-child(2){animation-delay:-.2s}.btn.is-playing .eqi i:nth-child(3){animation-delay:-.45s}
+.cdp__status{margin-top:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);font:500 12.2px/1.55 var(--f-mono);color:var(--muted)}
+.cdp__status.is-ok{border-color:rgba(61,220,132,.35);color:#9be8bd}
+.cdp__status.is-err{border-color:rgba(255,106,0,.6);color:var(--amber);background:rgba(255,106,0,.07)}
+.cdp__roll{display:block;width:100%;height:210px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),#060606}
+.cdp__toks{display:flex;flex-wrap:wrap;gap:5px;max-height:132px;overflow:auto;padding:2px}
+.tk{padding:3px 8px;border-radius:6px;font:500 11.5px var(--f-mono);border:1px solid var(--line);color:var(--muted);white-space:pre}
+.tk--kw{color:var(--amber);border-color:rgba(255,180,84,.35)}
+.tk--note,.tk--rest,.tk--degree{color:#0a0a0a;background:var(--grad);border-color:transparent;font-weight:600}
+.tk--num{color:#ffd9a8}
+.tk--string{color:#9be8bd;border-color:rgba(61,220,132,.3)}
+.tk--more{border-style:dashed;color:var(--dim)}
+.tk{transition:transform .12s,box-shadow .12s}
+.tk.is-on{transform:scale(1.1);box-shadow:0 0 0 2px #fff3df,0 0 18px var(--orange)}
+/* swara */
+.swp__ctl{display:grid;gap:18px;margin-top:22px}
+.swp__ctl label{display:flex;justify-content:space-between;align-items:baseline;font:600 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.swp__ctl label b{font:700 18px var(--f-display);letter-spacing:-.02em;color:var(--amber);text-transform:none}
+.lab input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin-top:6px;background:transparent}
+.lab input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--orange) var(--fill,50%),rgba(255,255,255,.12) var(--fill,50%))}
+.lab input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.12)}
+.lab input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--orange)}
+.lab input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--grad);border:3px solid #0b0b0b;box-shadow:0 0 0 1px var(--orange),0 0 18px var(--glow)}
+.lab input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ff8c1a;border:3px solid #0b0b0b;box-shadow:0 0 0 1px var(--orange)}
+.has-cursor .lab input[type=range]{cursor:ew-resize}
+.arms{display:grid;gap:12px}
+.arm{padding:14px 16px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .4s,background .4s}
+.arm.is-best{border-color:var(--orange);background:rgba(255,106,0,.08)}
+.arm__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.arm__name{font-weight:700;font-size:14.5px}
+.arm__name small{display:block;font:500 11px var(--f-mono);color:var(--dim);margin-top:2px}
+.arm__st{display:flex;gap:18px;font:500 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.arm__st b{display:block;font:700 16px var(--f-display);letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.arm.is-best .arm__st b.dm{color:var(--amber)}
+.arm canvas{display:block;width:100%;height:50px;margin-top:10px}
+.swp__verdict{margin-top:12px;padding:13px 16px;border-radius:14px;border:1px solid var(--line-2);font-size:14px;line-height:1.55;color:var(--muted)}
+.swp__verdict b{color:var(--amber);font-weight:700}
+
+/* ---- business value / what's next on each project ---- */
+.vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vf__c{min-width:0;padding:16px 16px 15px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.vf__c--v{border-color:rgba(255,106,0,.34);background:linear-gradient(180deg,rgba(255,106,0,.11),rgba(255,106,0,.02))}
+.vf__k{display:flex;align-items:center;gap:8px;font:600 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vf__c--v .vf__k{color:var(--amber)}
+.vf__k svg{width:15px;height:15px;flex:none}
+.pj .vf__c p{margin-top:9px;font-size:13.9px;line-height:1.58}
+
+/* ---- 30-second version ---- */
+.dlg{width:min(680px,calc(100vw - 28px));max-height:min(86vh,760px);padding:0;border:1px solid rgba(255,106,0,.4);border-radius:28px;background:radial-gradient(120% 70% at 100% 0%,rgba(255,106,0,.18),transparent 60%),#0c0c0c;color:var(--ink);box-shadow:0 60px 160px -40px rgba(255,90,0,.6);overflow:auto}
+.dlg::backdrop{background:rgba(3,3,3,.82)}
+.dlg[open]{animation:dlgIn .5s var(--ease)}
+.dlg[open]::backdrop{animation:fadeIn .4s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes fadeIn{from{opacity:0}}
+.has-cursor .dlg,.has-cursor .dlg *{cursor:auto}
+.has-cursor .dlg a,.has-cursor .dlg button{cursor:pointer}
+.dlg__in{padding:clamp(22px,4vw,36px)}
+.dlg__top{display:flex;align-items:center;gap:16px}
+.dlg__av{flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;border:2px solid var(--orange)}
+.dlg__av img{width:100%;height:100%;object-fit:cover;object-position:46% 30%;transform:scale(1.5);transform-origin:46% 36%}
+.dlg__top h2{font:700 24px/1.1 var(--f-display);letter-spacing:-.03em}
+.dlg__top p{margin-top:5px;font:500 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.dlg__x{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:background .3s,color .3s,transform .4s var(--ease)}
+.dlg__x:hover{background:var(--grad);color:#0a0a0a;transform:rotate(90deg)}
+.dlg__x svg{width:16px;height:16px}
+.dlg__lead{margin-top:20px;font-size:16.5px;line-height:1.6;color:var(--ink)}
+.dlg__k{margin:22px 0 10px;font:600 10.5px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.dlg ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
+.dlg ol li{position:relative;padding-left:40px;font-size:14.6px;line-height:1.58;color:var(--muted);counter-increment:n}
+.dlg ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--f-mono);color:#0a0a0a;background:var(--grad)}
+.dlg ol li b{color:var(--ink);font-weight:600}
+.dlg__fit{display:flex;flex-wrap:wrap;gap:8px}
+.dlg__fit span{padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:600}
+.dlg__fit span:first-child{border-color:var(--orange);color:var(--amber)}
+.dlg__cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.dlg__cta .btn{height:50px}
+
 /* ============ responsive ============ */
 @media (min-width:981px) and (max-height:820px){
   .hero__title{margin-top:20px}
@@ -569,6 +797,75 @@ section{position:relative}
   .yr.is-done i::after{transform:scaleX(1)}.yr.is-now i::after{transform:scaleX(.45)}
 }
 html:not(.js) .lw{color:var(--ink)}
+html:not(.js) a[href="#lab"]{display:none}
+
+/* ---- version 2: small pieces and responsive rules ---- */
+.lead--wide{max-width:1020px}
+.dlg__where{font-size:14.6px;color:var(--muted)}
+.hero__social{flex-wrap:wrap;row-gap:12px}
+.hero .btn--ghost{background:rgba(14,14,14,.8)}
+.hero .icon-btn{background:rgba(10,10,10,.6)}
+.hero__social .hero__quick{margin-left:10px}
+.nav__quick{gap:7px;color:var(--amber);border-color:rgba(255,106,0,.42)}
+.nav__quick svg{width:14px;height:14px}
+.nav__quick:hover svg{transform:scale(1.2) rotate(-8deg)}
+.pj{scroll-margin-top:96px}
+html:not(.js) [data-tldr]{display:none}
+.ladder{scroll-margin-top:92px}
+/* the hero copy lifts and fades as the page scrolls away from it */
+.js .hero__grid{will-change:transform,opacity}
+.roles div{flex-direction:column;align-items:flex-start;gap:3px}
+.roles span{text-align:left}
+.menu__foot button{align-self:flex-start;color:var(--amber);padding:4px 0;border-bottom:1px solid var(--orange);font:inherit;letter-spacing:inherit}
+@media (max-width:1180px){
+  .nav__quick{display:none}
+}
+@media (max-width:1100px){
+  .ec{grid-column:span 6}
+  .ec--a,.ec--wide{grid-column:span 12}
+  .ec--b{grid-column:span 12}
+  .range{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .ec,.ec--a,.ec--b,.ec--wide{grid-column:span 12}
+  .lab__pan{grid-template-columns:minmax(0,1fr)}
+  .lab__tab{padding:16px 14px;font-size:15px;grid-template-columns:1fr}
+  .lab__tab b{display:none}
+}
+@media (max-width:620px){
+  .eyebrow{font-size:10.5px;letter-spacing:.13em;gap:5px 9px}
+  .eyebrow::before{width:20px}
+  .hero__social .hero__quick{margin-left:0;flex-basis:100%;justify-content:flex-start}
+  .range{grid-template-columns:1fr}
+  .vf{grid-template-columns:1fr}
+  .lab{border-radius:22px}
+  .lab__tab{padding:14px 8px;font-size:13.2px;text-align:center}
+  .lab__tab small{display:none}
+  .lab__pan{padding:18px 16px 20px}
+  .cdp__ed textarea{height:220px;font-size:12px}
+  .cdp__roll{height:170px}
+  .arm__st{gap:12px}
+  .rzp__out{min-height:172px}
+  .dlg__top h2{font-size:20px}
+  .ec .term__body{padding:14px 12px 16px;font-size:10.6px}
+  .ec .term__ln{grid-template-columns:64px 52px 52px 1fr}
+  .dlg__cta .btn{flex:1 1 auto}
+}
+@media (max-width:380px){
+  .rzp__in{flex-direction:column}
+  .ec .term__body{font-size:9.6px}
+  .ec .term__ln{grid-template-columns:58px 46px 46px 1fr;gap:4px}
+  .arm__st{gap:9px;font-size:9px}
+  .arm__st b{font-size:14.5px}
+}
+@media (max-width:340px){
+  .ec .term__body{font-size:8.6px;padding:12px 10px 14px}
+  .ec .term__ln{grid-template-columns:52px 42px 42px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero__gl{opacity:1}
+  .depth span::before{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -578,7 +875,7 @@ html:not(.js) .lw{color:var(--ink)}
   <div class="pre__name">
     <span style="--i:0">R</span><span style="--i:1">o</span><span style="--i:2">h</span><span style="--i:3">i</span><span style="--i:4">t</span><span class="sp"></span><span class="o" style="--i:6">A</span><span class="o" style="--i:7">r</span><span class="o" style="--i:8">o</span><span class="o" style="--i:9">r</span><span class="o" style="--i:10">a</span>
   </div>
-  <div class="pre__meta"><span>AI/ML Engineer · Portfolio</span><span class="pre__num" id="preNum">000</span></div>
+  <div class="pre__meta"><span>Software Engineer · Portfolio</span><span class="pre__num" id="preNum">000</span></div>
   <div class="pre__bar" id="preBar"></div>
 </div>
 <div class="cur" id="cur" aria-hidden="true"></div>
@@ -589,9 +886,10 @@ html:not(.js) .lw{color:var(--ink)}
   <div class="container nav__in">
     <a class="logo" href="#top" aria-label="Rohit Arora, back to top"><span class="logo__mark">RA</span><span class="logo__text">Rohit Arora</span></a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#patents">Patents</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#edge">Why me</a><a href="#lab">Playground</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav__cta">
+      <button class="btn btn--ghost btn--sm nav__quick" type="button" data-tldr><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>30-sec version</button>
       <a class="btn btn--ghost btn--sm btn--dl" href="Rohit_Arora_Resume.pdf" download>Résumé
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -600,14 +898,16 @@ html:not(.js) .lw{color:var(--ink)}
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <a href="#impact" style="--i:0"><small>01</small>Impact</a>
-  <a href="#about" style="--i:1"><small>02</small>About</a>
-  <a href="#experience" style="--i:2"><small>03</small>Experience</a>
+  <a href="#edge" style="--i:1"><small>02</small>Why me</a>
+  <a href="#lab" style="--i:2"><small>03</small>Playground</a>
   <a href="#work" style="--i:3"><small>04</small>Work</a>
-  <a href="#patents" style="--i:4"><small>05</small>Patents</a>
-  <a href="#skills" style="--i:5"><small>06</small>Skills</a>
-  <a href="#education" style="--i:6"><small>07</small>Education</a>
-  <a href="#contact" style="--i:7"><small>08</small>Contact</a>
+  <a href="#experience" style="--i:4"><small>05</small>Experience</a>
+  <a href="#patents" style="--i:5"><small>06</small>Patents</a>
+  <a href="#skills" style="--i:6"><small>07</small>Skills</a>
+  <a href="#education" style="--i:7"><small>08</small>Education</a>
+  <a href="#contact" style="--i:8"><small>09</small>Contact</a>
   <div class="menu__foot">
+    <button type="button" data-tldr>The 30-second version</button>
     <a href="mailto:rohitarora80905@gmail.com" style="align-self:flex-start">rohitarora80905@gmail.com</a>
     <div><a href="https://github.com/rohitarora80905-glitch" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rohit-arora-a053873b8" target="_blank" rel="noopener">LinkedIn</a><a href="Rohit_Arora_Resume.pdf" download>Résumé ↓</a></div>
   </div>
@@ -616,21 +916,22 @@ html:not(.js) .lw{color:var(--ink)}
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+  <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
   <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <div class="pill" data-hero style="--d:.05s"><span class="pill__dot"></span>AI/ML Engineer · open to remote roles worldwide</div>
-      <h1 class="hero__title" aria-label="AI that has to be right.">
-        <span class="line" aria-hidden="true"><span class="line__in">AI that</span></span>
-        <span class="line" aria-hidden="true"><span class="line__in">has to be</span></span>
-        <span class="line" aria-hidden="true"><span class="line__in"><em>right.</em></span></span>
+      <p class="eyebrow" data-hero style="--d:.05s"><span>Rohit Arora</span><i></i><span>Software Engineer</span><i></i><b>AI-first, not AI-only</b></p>
+      <h1 class="hero__title" aria-label="I build it. Then I prove it.">
+        <span class="line" aria-hidden="true"><span class="line__in">I build it.</span></span>
+        <span class="line" aria-hidden="true"><span class="line__in">Then I</span></span>
+        <span class="line" aria-hidden="true"><span class="line__in"><em>prove it.</em></span></span>
       </h1>
-      <p class="hero__sub" data-hero style="--d:.45s">I'm <b>Rohit Arora</b>, an AI/ML engineer and third-year B.Tech student at VIT. I build speech, LLM and document-AI systems for work where a wrong answer costs something, and I measure every change before it ships.</p>
-      <div class="hero__now" data-hero style="--d:.55s"><span class="hero__now-k">Recent work</span><span class="sr">clinical speech pipelines at Ordis Healthcare, a self-verifying AI interview engine, part-grading AI for an automotive platform, and a music compiler with constrained LLM decoding.</span><span class="hero__now-v" aria-hidden="true"><span id="typed" data-words='["clinical speech pipelines at Ordis Healthcare","a self-verifying AI interview engine","part-grading AI for an automotive platform","a music compiler with constrained LLM decoding"]'>clinical speech pipelines at Ordis Healthcare</span><span class="caret"></span></span></div>
+      <p class="hero__sub" data-hero style="--d:.45s">I'm <b>Rohit Arora</b>, a software engineer with <b>AI/ML at the core</b>. I build speech, LLM and document-AI systems for teams in healthcare and automotive, and the layers under them: backends, a compiler, a real-time audio stack. I don't call a change done until a test says it's better.</p>
+      <div class="hero__now" data-hero style="--d:.55s"><span class="hero__now-k">I build</span><span class="sr">AI/ML systems, speech and LLM pipelines, document AI, backends and APIs, compilers, and real-time audio.</span><span class="hero__now-v" aria-hidden="true"><span id="typed" data-words='["AI/ML systems","speech &amp; LLM pipelines","document AI","backends &amp; APIs","compilers","real-time audio"]'>AI/ML systems</span><span class="caret"></span></span></div>
       <div class="hero__cta" data-hero style="--d:.65s">
-        <a class="btn btn--primary" href="#work" data-magnetic>View my work
+        <a class="btn btn--primary" href="#work" data-magnetic>See the work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="btn btn--ghost btn--dl" href="Rohit_Arora_Resume.pdf" download data-magnetic aria-label="Download résumé (PDF)"><span class="dl-long">Download résumé</span><span class="dl-short">Résumé</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a>
@@ -640,6 +941,7 @@ html:not(.js) .lw{color:var(--ink)}
         <a class="icon-btn" href="https://github.com/rohitarora80905-glitch" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.25.8-.56v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.7 5 18.7 5.3 18.7 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
         <a class="icon-btn" href="https://www.linkedin.com/in/rohit-arora-a053873b8" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
         <a class="icon-btn" href="mailto:rohitarora80905@gmail.com" aria-label="Email" data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a>
+        <button class="btn btn--text hero__quick" type="button" data-tldr><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><span>30-second version</span></button>
       </div>
     </div>
     <div class="hero__visual" data-hero style="--d:.3s">
@@ -654,7 +956,7 @@ html:not(.js) .lw{color:var(--ink)}
           <img src="pfp.jpg" alt="Portrait of Rohit Arora" width="780" height="828" decoding="async">
           <span class="portrait__tint"></span><span class="portrait__shade"></span>
           <div class="portrait__eq" id="pEq" aria-hidden="true"></div>
-          <div class="portrait__cap"><strong>Rohit Arora</strong><span>AI/ML Engineer · VIT ’28</span></div>
+          <div class="portrait__cap"><strong>Rohit Arora</strong><span>Software Engineer · AI/ML</span></div>
         </div>
         <span class="portrait__border" aria-hidden="true"></span>
         <div class="fchip fchip--a"><b>9.13</b><span>CGPA<br>VIT Vellore</span></div>
@@ -669,7 +971,7 @@ html:not(.js) .lw{color:var(--ink)}
 <!-- ================= MARQUEE ================= -->
 <div class="mq" aria-hidden="true">
   <div class="mq__row"><div class="mq__track" data-mq>
-    <span class="f">Speech AI</span><b>✦</b><span>LLM Systems</span><b>✦</b><span class="f">Document AI</span><b>✦</b><span>Evaluation</span><b>✦</b><span class="f">Signal Processing</span><b>✦</b><span>Compilers</span><b>✦</b><span class="f">Real-time Audio</span><b>✦</b><span>Retrieval</span><b>✦</b>
+    <span class="f">Speech AI</span><b>✦</b><span>LLM Systems</span><b>✦</b><span class="f">Document AI</span><b>✦</b><span>Backend</span><b>✦</b><span class="f">Evaluation</span><b>✦</b><span>Compilers</span><b>✦</b><span class="f">Real-time Audio</span><b>✦</b><span>Networking</span><b>✦</b>
   </div></div>
   <div class="mq__row mq__row--rev"><div class="mq__track mq__track--sm" data-mq>
     <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>AWS Bedrock</span><span>Whisper</span><span>PaddleOCR</span><span>OpenCV</span><span>FAISS</span><span>RapidFuzz</span><span>Docker</span><span>MongoDB</span><span>Groq</span><span>Ollama</span><span>Google Cloud Run</span><span>NumPy</span><span>Reed–Solomon FEC</span><span>LALR(1)</span><span>RAGAS</span><span>pytest</span>
@@ -683,79 +985,488 @@ html:not(.js) .lw{color:var(--ink)}
     <div class="sec-head">
       <div class="sec-kicker" data-reveal><i></i>Impact</div>
       <h2 class="sec-title" data-split>Numbers with the <em>test</em> behind them.</h2>
+      <p class="sec-lede" data-reveal>Turn any card over to see how the number was measured, and what it does not cover.</p>
     </div>
     <div class="stats">
-      <article class="stat spot" data-reveal style="--d:0s">
-        <div class="stat__num"><span data-count="99.8" data-dec="1">99.8</span><small>%</small></div>
-        <p>Part numbers read correctly on a degraded-scan test set: <b>620 of 621</b>, up from 551, with wrong auto-accepts cut from 9 to 0.</p>
-        <span class="stat__src">Part-grading AI · 20-page test set</span>
+      <article class="stat flip spot" data-reveal style="--d:0s" data-cursor="Flip">
+        <div class="flip__in">
+          <div class="flip__face flip__front">
+            <div class="stat__num"><span data-count="99.8" data-dec="1">99.8</span><small>%</small></div>
+            <p>Part numbers read correctly on a degraded-scan test set: <b>620 of 621</b>, up from 551, with wrong auto-accepts cut from 9 to 0.</p>
+            <span class="stat__src">Part-grading AI · 20-page test set</span>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>How it was measured</button>
+          </div>
+          <div class="flip__face flip__back">
+            <span class="flip__k">How it was measured</span>
+            <p>One hard test set: <b>20 pages of degraded scans with 621 part numbers.</b> Version 1 read 551 of them and version 2 reads 620. A 91-scenario edge-case suite and 59 regression tests run against the live service. It is one test set, not a promise for every document.</p>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>Back to the number</button>
+          </div>
+        </div>
       </article>
-      <article class="stat spot" data-reveal style="--d:.08s">
-        <div class="stat__num"><span data-count="98.8" data-dec="1">98.8</span><small>%</small></div>
-        <p>Names resolved against a care-home census with <b>zero wrong-person matches</b> across 845 synthetically corrupted names.</p>
-        <span class="stat__src">CTCP resolver · synthetic evaluation</span>
+      <article class="stat flip spot" data-reveal style="--d:.08s" data-cursor="Flip">
+        <div class="flip__in">
+          <div class="flip__face flip__front">
+            <div class="stat__num"><span data-count="98.8" data-dec="1">98.8</span><small>%</small></div>
+            <p>Names resolved against a care-home census with <b>zero wrong-person matches</b> across 845 synthetically corrupted names.</p>
+            <span class="stat__src">CTCP resolver · synthetic evaluation</span>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>How it was measured</button>
+          </div>
+          <div class="flip__face flip__back">
+            <span class="flip__k">How it was measured</span>
+            <p><b>Synthetic data.</b> 845 corrupted spellings were resolved against a 66-name census: 98.8% resolved, 1.2% sent to a person, none matched to the wrong resident. Without the phonetic-ensemble rung the figure is 84.7%. It has not been run on real recordings yet.</p>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>Back to the number</button>
+          </div>
+        </div>
       </article>
-      <article class="stat spot" data-reveal style="--d:.16s">
-        <div class="stat__num"><span data-count="180" data-dec="0">180</span><small>×</small></div>
-        <p>Faster than real time at peak: the audio front-end I built for Whisper runs at <b>75–180× real time</b> on a laptop CPU.</p>
-        <span class="stat__src">Ordis Healthcare · audio pre-processing</span>
+      <article class="stat flip spot" data-reveal style="--d:.16s" data-cursor="Flip">
+        <div class="flip__in">
+          <div class="flip__face flip__front">
+            <div class="stat__num"><span data-count="180" data-dec="0">180</span><small>×</small></div>
+            <p>Faster than real time at peak: the audio front-end I built for Whisper runs at <b>75–180× real time</b> on a laptop CPU.</p>
+            <span class="stat__src">Ordis Healthcare · audio pre-processing</span>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>How it was measured</button>
+          </div>
+          <div class="flip__face flip__back">
+            <span class="flip__k">How it was measured</span>
+            <p>Timed on a <b>laptop CPU</b>: a real-time factor of 0.005 to 0.013, which is 75 to 180 times faster than real time. Thirty minutes of audio takes 55 seconds and peaks at 1.07 GB of memory. 180× is the best case and 75× the worst.</p>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>Back to the number</button>
+          </div>
+        </div>
       </article>
-      <article class="stat spot" data-reveal style="--d:.24s">
-        <div class="stat__num"><span data-count="2" data-dec="0">2</span></div>
-        <p>Patents filed in 2026: <b>constrained LLM decoding</b> for a music compiler and <b>adaptive voice transport</b> over UDP.</p>
-        <span class="stat__src">CADENCE · SWARA</span>
+      <article class="stat flip spot" data-reveal style="--d:.24s" data-cursor="Flip">
+        <div class="flip__in">
+          <div class="flip__face flip__front">
+            <div class="stat__num"><span data-count="2" data-dec="0">2</span></div>
+            <p>Patents filed in 2026: <b>constrained LLM decoding</b> for a music compiler and <b>adaptive voice transport</b> over UDP.</p>
+            <span class="stat__src">CADENCE · SWARA</span>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>What that means</button>
+          </div>
+          <div class="flip__face flip__back">
+            <span class="flip__k">What that means</span>
+            <p><b>Filed, not yet granted.</b> CADENCE was filed through VIT's IPR &amp; Technology Transfer Cell, with a prototype behind it that passes 165 automated tests. The SWARA application has 18 claims. Both projects were built in teams of three.</p>
+            <button class="flip__btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.7L4 15.500M4 20v-4.500h4.500"/></svg>Back to the number</button>
+          </div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section class="sec" id="about">
+<!-- ================= WHY ME ================= -->
+<section class="sec" id="edge">
   <div class="sec-ghost" data-parallax=".12" aria-hidden="true">02</div>
   <div class="container">
     <div class="sec-head">
-      <div class="sec-kicker" data-reveal><i></i>About</div>
-      <h2 class="sec-title" data-split>The model is the easy part. <em>Trust</em> is the work.</h2>
+      <div class="sec-kicker" data-reveal><i></i>Why me</div>
+      <h2 class="sec-title" data-split>What sets me <em>apart.</em></h2>
     </div>
-    <div class="about">
-      <div>
-        <p class="lead" data-lit>I'm a third-year Computer Science (Data Science) student at VIT Vellore and a working AI/ML engineer. My systems sit where models meet messy input: <mark>nurses' dictation, hand-ticked forms, lossy networks.</mark> I build the parts that make a model dependable: clean input, checks around the output, and <mark>tests that decide whether a change ships.</mark></p>
-        <div class="facts" data-reveal>
-          <div><span class="k">Based in</span><span class="v">Sri Ganganagar, Rajasthan, India<small>UTC+5:30 · currently <span id="clockA">--:--</span> IST</small></span></div>
-          <div><span class="k">Studying</span><span class="v">B.Tech CSE (Data Science), VIT Vellore<small>2024 – 2028 · CGPA 9.13</small></span></div>
-          <div><span class="k">Working</span><span class="v">Ordis Healthcare · iSignTech<small>Both remote and part-time, alongside my degree</small></span></div>
-          <div><span class="k">Open to</span><span class="v">Remote AI/ML roles worldwide</span></div>
+    <p class="lead lead--wide" data-lit>Plenty of people can call a model. I build what makes the answer dependable: <mark>clean input, checks around the output,</mark> and <mark>a test that decides whether a change ships.</mark> The habit is the same whether the job is an LLM pipeline, a backend or a compiler.</p>
+
+    <div class="edge">
+      <article class="ec ec--a spot" data-reveal>
+        <div class="ec__no">01</div>
+        <h3>I measure before I <em>ship.</em></h3>
+        <p>At Ordis Healthcare I wrote the tool that makes the call. Two evaluation runs and a paired sign test go in, and <b>ACCEPT, REGRESSION or NO_IMPROVEMENT</b> comes out. This is its verdict on my own audio front-end.</p>
+        <div class="term" aria-label="Acceptance check output for the audio front-end on a synthesized-speech test set">
+          <div class="term__bar"><i></i><i></i><i></i><span>acceptance_check · audio front-end v1</span></div>
+          <div class="term__body">
+            <div class="term__ln term__ln--cmd" style="--i:0"><b>$</b> accept --raw runs/raw.json --candidate runs/v1.json</div>
+            <div class="term__ln term__ln--head" style="--i:1"><span>subset</span><span>wer raw</span><span>wer v1</span><span>better/worse</span></div>
+            <div class="term__ln" style="--i:2"><span>noisy</span><span>5.66%</span><span class="up">5.36%</span><span>23 / 14</span></div>
+            <div class="term__ln" style="--i:3"><span>control</span><span>4.93%</span><span class="up">3.67%</span><span>6 / 2</span></div>
+            <div class="term__ln" style="--i:4"><span>overall</span><span>5.51%</span><span class="up">5.00%</span><span>29 / 16</span></div>
+            <div class="term__ln" style="--i:5"><span>long pause</span><span>7.4%</span><span class="up">2.5%</span><span>largest gain</span></div>
+            <div class="term__ln term__ln--ok" style="--i:6"><span>verdict</span><em>ACCEPT</em></div>
+            <div class="term__ln term__ln--note" style="--i:7"># 168 synthesized care-home dictations, Whisper small. Validation on real recordings is the next step.</div>
+          </div>
+        </div>
+        <div class="ec__foot"><span class="ev">26 offline tests</span><span class="ev">89 edge-case scenarios</span><span class="ev">168 recordings</span></div>
+      </article>
+
+      <article class="ec ec--b spot" data-reveal style="--d:.08s">
+        <div class="ec__no">02</div>
+        <h3>I go below the <em>API.</em></h3>
+        <p>When a library isn't enough, I write the layer myself: a <b>compiler from scratch</b> in pure Python (114 LALR(1) states, 0 conflicts), a <b>voice transport straight on UDP</b> with Reed–Solomon error correction, and a <b>signal-processing front-end</b> that cleans audio before Whisper hears it.</p>
+        <div class="depth" aria-hidden="true">
+          <span style="--i:0"><b>Prompt and API call</b>where most work stops</span>
+          <span style="--i:1"><b>Guards, retries, caching</b>Bedrock pipeline</span>
+          <span style="--i:2"><b>DSP, decoding, parsing</b>Whisper front-end · CADENCE</span>
+          <span style="--i:3"><b>Bytes on the wire</b>SWARA</span>
+        </div>
+        <p style="font-size:13px;color:var(--dim)">The compiler and the transport were built in teams of three.</p>
+        <div class="ec__foot">
+          <a class="ev" href="#p-cadence">CADENCE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="ev" href="#p-swara">SWARA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ec spot" data-reveal>
+        <div class="ec__no">03</div>
+        <h3>Trusted with real systems <em>early.</em></h3>
+        <p>I'm in my third year at VIT with a 9.13 CGPA, and I already work part-time and remote for two companies. At Ordis I'm the <b>lead developer</b> on the clinical transcription pipeline.</p>
+        <div class="roles">
+          <div><b>Ordis Healthcare</b><span>Software Engineer (AI/ML) · Dublin</span></div>
+          <div><b>iSignTech</b><span>Backend Developer · Bengaluru</span></div>
+          <div><b>Agilisium</b><span>Research Intern · 2026</span></div>
+        </div>
+        <div class="ec__foot"><a class="ev" href="#experience">Experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </article>
+
+      <article class="ec spot" data-reveal style="--d:.08s">
+        <div class="ec__no">04</div>
+        <h3>I design for the day the model is <em>wrong.</em></h3>
+        <p>A resolver that <b>refuses to guess</b> between two close names. A checkbox verifier that can send a row to review but can never overrule the rules. Interview questions that reach a candidate only after two solutions agree in a sandbox.</p>
+        <div class="chain" aria-hidden="true">
+          <span style="--i:0">heard “Liam”</span><i>→</i><span style="--i:1">2 residents fit</span><i>→</i><span class="no">no guess</span><i>→</i><span style="--i:3">a person checks</span>
+        </div>
+        <div class="ec__foot"><a class="ev" href="#lab">Try the resolver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </article>
+
+      <article class="ec spot" data-reveal style="--d:.16s">
+        <div class="ec__no">05</div>
+        <h3>I say what isn't proven <em>yet.</em></h3>
+        <p>Where a test used synthetic data, this page says synthetic. Where call quality comes from a model and not from listeners, it says predicted. Team projects show the team size. <b>You shouldn't have to discount my numbers.</b></p>
+        <div class="stamps" aria-hidden="true">
+          <span style="--r:-2deg">Synthetic data</span><span style="--r:1.5deg">Model-predicted</span><span style="--r:-1deg">Team of 3</span><span style="--r:2deg">Filed, not granted</span>
+        </div>
+      </article>
+
+      <article class="ec ec--wide spot" data-reveal>
+        <div class="ec__no">06</div>
+        <h3>AI/ML is my core, not my <em>limit.</em></h3>
+        <p>Most of what I ship has a model in it. All of it is software first: services, data stores, protocols, tests and deploys.</p>
+        <div class="range">
+          <div class="core"><b><i></i>AI/ML systems <small>core</small></b><span>Speech-to-text pipelines, LLM services on AWS Bedrock, retrieval with citations, OCR ensembles and a small CNN verifier.</span></div>
+          <div><b><i></i>Backend &amp; APIs</b><span>FastAPI services with auth, MongoDB and SQLite, Docker images, Google Cloud Run, streaming and retries.</span></div>
+          <div><b><i></i>Evaluation &amp; reliability</b><span>Acceptance gates, regression suites, edge-case campaigns and sandbox verification.</span></div>
+          <div><b><i></i>Compilers &amp; languages</b><span>A scanner, an LALR(1) parser, an intermediate representation, 13 optimisation passes, a verifier and a virtual machine.</span></div>
+          <div><b><i></i>Networking &amp; real-time</b><span>A voice transport built straight on UDP, Reed–Solomon error correction, replicas against burst loss, and the loss experiments behind them.</span></div>
+          <div><b><i></i>Signal processing</b><span>Wiener noise suppression, voice-activity detection, perceptual frame scoring and an ADPCM codec.</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+<section class="sec" id="lab">
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">03</div>
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker" data-reveal><i></i>Playground</div>
+      <h2 class="sec-title" data-split>Don't take my word. <em>Try it.</em></h2>
+      <p class="sec-lede" data-reveal>Three small pieces of my projects, rebuilt to run in your browser. They are cut-down versions that show the idea. The measured results are on the project cards further down.</p>
+    </div>
+    <div class="lab" data-reveal>
+      <div class="lab__tabs" role="tablist" aria-label="Interactive demos">
+        <button class="lab__tab is-on" type="button" role="tab" id="tab-rz" data-demo="rz" aria-controls="pan-rz" aria-selected="true"><b>01</b>Name resolver<small>Clinical speech pipeline</small></button>
+        <button class="lab__tab" type="button" role="tab" id="tab-cd" data-demo="cd" aria-controls="pan-cd" aria-selected="false" tabindex="-1"><b>02</b>Music compiler<small>CADENCE</small></button>
+        <button class="lab__tab" type="button" role="tab" id="tab-sw" data-demo="sw" aria-controls="pan-sw" aria-selected="false" tabindex="-1"><b>03</b>Lossy network<small>SWARA</small></button>
+      </div>
+
+      <!-- 01 name resolver -->
+      <div class="lab__pan is-on" role="tabpanel" id="pan-rz" aria-labelledby="tab-rz">
+        <div>
+          <h3 class="lab__h">A nurse dictates a name. Which resident is it?</h3>
+          <p class="lab__p">Speech recognition mangles names. The resolver may only answer with a name that is on the roster. When two residents are too close to call, it refuses and leaves a placeholder for a person to check.</p>
+          <label class="lab__label" for="labName">Name as heard</label>
+          <div class="rzp__in">
+            <input id="labName" type="text" value="Norah Doil" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40">
+            <button class="btn btn--primary btn--sm" id="labGo" type="button">Resolve</button>
+          </div>
+          <div class="lab__chips" id="labPresets">
+            <button class="lab__chip" type="button">Norah Doil</button><button class="lab__chip" type="button">Shawn Donnely</button><button class="lab__chip" type="button">Padraig Mac Carthy</button><button class="lab__chip" type="button">Liam</button><button class="lab__chip" type="button">Mary</button><button class="lab__chip" type="button">Jhon Walsh</button><button class="lab__chip" type="button">Dr. Patel</button>
+          </div>
+          <span class="lab__label">Roster (invented names)</span>
+          <ul class="rzp__roster" id="labRoster"><li>Nóra Doyle</li><li>Seán Donnelly</li><li>Padraig MacCarthy</li><li>Michael O’Leary</li><li>Liam Kelly</li><li>Liam Murphy</li><li>John Walsh</li><li>Jon Walshe</li><li>Mary O’Brien</li><li>Aoife Byrne</li></ul>
+        </div>
+        <div>
+          <ol class="ladder" id="labLadder">
+            <li><b>1</b><span>Exact spelling</span><em></em></li>
+            <li><b>2</b><span>Close spelling</span><em></em></li>
+            <li><b>3</b><span>Sounds the same</span><em></em></li>
+            <li><b>4</b><span>Given name, if only one resident has it</span><em></em></li>
+            <li><b>5</b><span>Refuse and keep a placeholder</span><em></em></li>
+          </ol>
+          <div class="rzp__out" id="labOut" aria-live="polite"></div>
+          <p class="lab__note">A cut-down browser version. The production resolver has six tiers, Irish-name repair and more guards.</p>
         </div>
       </div>
-      <div class="term" data-reveal="right" aria-label="Acceptance check output for the audio front-end on a synthesized-speech test set">
-        <div class="term__bar"><i></i><i></i><i></i><span>acceptance_check · audio front-end v1</span></div>
-        <div class="term__body">
-          <div class="term__ln term__ln--cmd" style="--i:0"><b>$</b> accept --raw runs/raw.json --candidate runs/v1.json</div>
-          <div class="term__ln term__ln--head" style="--i:1"><span>subset</span><span>wer raw</span><span>wer v1</span><span>better/worse</span></div>
-          <div class="term__ln" style="--i:2"><span>noisy</span><span>5.66%</span><span class="up">5.36%</span><span>23 / 14</span></div>
-          <div class="term__ln" style="--i:3"><span>control</span><span>4.93%</span><span class="up">3.67%</span><span>6 / 2</span></div>
-          <div class="term__ln" style="--i:4"><span>overall</span><span>5.51%</span><span class="up">5.00%</span><span>29 / 16</span></div>
-          <div class="term__ln" style="--i:5"><span>long pause</span><span>7.4%</span><span class="up">2.5%</span><span>largest gain</span></div>
-          <div class="term__ln term__ln--ok" style="--i:6"><span>verdict</span><em>ACCEPT</em></div>
-          <div class="term__ln term__ln--note" style="--i:7"># 168 synthesized care-home dictations, Whisper small. Validation on real recordings is the next step.</div>
+
+      <!-- 02 cadence -->
+      <div class="lab__pan" role="tabpanel" id="pan-cd" aria-labelledby="tab-cd" hidden>
+        <div>
+          <h3 class="lab__h">Write music as code, then hear it.</h3>
+          <p class="lab__p">This is real Cadence syntax. Edit the notes and the page compiles as you type, the way Cadence Studio does. Break it on purpose to see a diagnostic.</p>
+          <label class="lab__label" for="cdSrc">Program</label>
+          <div class="cdp__ed"><textarea id="cdSrc" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="cdStatus"></textarea></div>
+          <div class="cdp__bar">
+            <button class="btn btn--primary btn--sm" id="cdPlay" type="button" data-cursor="Play"><i class="eqi" aria-hidden="true"><i></i><i></i><i></i></i><span>Play</span></button>
+            <button class="lab__chip" type="button" data-preset="hello">Hello</button><button class="lab__chip" type="button" data-preset="riff">Riff</button><button class="lab__chip" type="button" data-preset="canon">Two voices</button><button class="lab__chip" type="button" data-preset="broken">Break it</button>
+          </div>
+          <div class="cdp__status" id="cdStatus" role="status" aria-live="polite"></div>
+        </div>
+        <div>
+          <span class="lab__label" style="margin-top:0">Piano roll</span>
+          <canvas class="cdp__roll" id="cdRoll" role="img" aria-label="Piano roll of the compiled program"></canvas>
+          <span class="lab__label">Scanner output</span>
+          <div class="cdp__toks" id="cdTokens" aria-label="Tokens produced by the scanner"></div>
+          <p class="lab__note">A small subset re-implemented in JavaScript for this page: tempo, voices, notes, rests, chords, repeat and transpose. The real compiler adds phrases, keys, scale degrees, 13 optimisation passes and a MIDI back end.</p>
+        </div>
+      </div>
+
+      <!-- 03 swara -->
+      <div class="lab__pan" role="tabpanel" id="pan-sw" aria-labelledby="tab-sw" hidden>
+        <div>
+          <h3 class="lab__h">Break the network yourself.</h3>
+          <p class="lab__p">240 voice frames cross a bursty channel three ways. Uniform error correction gets <b>exactly the parity SWARA spends</b>, so any difference comes from where the protection is placed, not from how much there is.</p>
+          <div class="swp__ctl">
+            <div><label for="swLoss">Packet loss <b><span id="swLossV">16</span>%</b></label><input type="range" id="swLoss" min="0" max="35" value="16" step="1"></div>
+            <div><label for="swBurst">Mean burst length <b><span id="swBurstV">4</span></b></label><input type="range" id="swBurst" min="1" max="12" value="4" step="1"></div>
+          </div>
+          <div class="cdp__bar"><button class="btn btn--ghost btn--sm" id="swShuffle" type="button">New channel</button><span class="rzp__hint" id="swSeed"></span></div>
+          <div class="swp__verdict" id="swVerdict" aria-live="polite"></div>
+          <p class="lab__note">A simplified model from the project's own write-up. It shows the mechanism, not the measured results, which are on the SWARA card.</p>
+        </div>
+        <div class="arms" id="swArms">
+          <div class="arm" data-arm="none"><div class="arm__top"><div class="arm__name">Unprotected UDP<small>no redundancy</small></div><div class="arm__st"><span><b class="oh">0%</b>overhead</span><span><b class="fl">0%</b>frames lost</span><span><b class="dm">0%</b>damage</span></div></div><canvas aria-hidden="true"></canvas></div>
+          <div class="arm" data-arm="uni"><div class="arm__top"><div class="arm__name">Uniform FEC<small>same parity, spread evenly</small></div><div class="arm__st"><span><b class="oh">0%</b>overhead</span><span><b class="fl">0%</b>frames lost</span><span><b class="dm">0%</b>damage</span></div></div><canvas aria-hidden="true"></canvas></div>
+          <div class="arm" data-arm="swara"><div class="arm__top"><div class="arm__name">SWARA<small>same parity, placed by importance</small></div><div class="arm__st"><span><b class="oh">0%</b>overhead</span><span><b class="fl">0%</b>frames lost</span><span><b class="dm">0%</b>damage</span></div></div><canvas aria-hidden="true"></canvas></div>
+          <p class="lab__note" style="margin-top:2px">Bar height is how much a listener would miss that frame. Hollow bars were lost and could not be rebuilt. “Damage” counts lost frames by their importance.</p>
         </div>
       </div>
     </div>
-    <div class="focus">
-      <article class="fcard spot" data-reveal style="--d:0s">
-        <div class="fcard__ico"><svg class="ico-eq" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><rect x="2" y="4" width="3.4" height="20" rx="1.7"/><rect x="7.2" y="4" width="3.4" height="20" rx="1.7"/><rect x="12.4" y="4" width="3.4" height="20" rx="1.7"/><rect x="17.6" y="4" width="3.4" height="20" rx="1.7"/><rect x="22.8" y="4" width="3.4" height="20" rx="1.7"/></svg></div>
-        <h3>Speech &amp; audio</h3>
-        <p>DSP front-ends for Whisper, word-error-rate evaluation, perceptual frame scoring and real-time voice transport over UDP.</p>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="sec" id="work">
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">04</div>
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker" data-reveal><i></i>Selected work</div>
+      <h2 class="sec-title" data-split>Six systems, each <em>measured.</em></h2>
+      <p class="sec-lede" data-reveal>Every figure below comes from the project's own tests, and where a test used synthetic data it says so. Each card also says what the work is worth to a business and where it goes next.</p>
+    </div>
+    <div class="work">
+
+      <!-- CTCP -->
+      <article class="pj spot" id="p-ctcp" data-tilt="2.4" data-reveal>
+        <div class="pj__cover"><span class="pj__no">01 / CTCP</span><span class="pj__when">Apr – Dec 2026</span>
+          <div class="rz" aria-hidden="true">
+            <div class="rz__row"><span class="rz__k">heard</span><span class="rz__v" id="rzIn">Norah Doil</span></div>
+            <div class="rungs" id="rungs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
+            <div class="rz__cap">six-rung census ladder</div>
+            <div class="rz__row rz__row--out"><span class="rz__k">census</span><span class="rz__v" id="rzOut">Nóra Doyle</span><span class="rz__ok">match</span></div>
+          </div>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>Clinical Transcription Correction Pipeline</h3>
+            <div class="pj__sub">Structured clinical notes with guarantees a prompt can't give</div>
+          </div>
+          <div class="badges"><span class="badge">Team of 2</span><span class="badge badge--plain">Synthetic evaluation</span></div>
+          <p>A stateless service that structures speech-recognised care-home dictation into clinical JSON with two LLM calls per document. Deterministic stages around them (lexicon sealing, a six-rung census-resolution ladder, identity anchoring, six integrity guards) enforce three invariants: <b>no invented name, no omitted client, no altered verified term.</b></p>
+          <div class="metrics">
+            <div class="metric"><b>98.8%</b><span>of 845 corrupted names resolved</span></div>
+            <div class="metric"><b>0</b><span>matched to the wrong person</span></div>
+            <div class="metric"><b>95.5%</b><span>of single-edit drug misspellings repaired</span></div>
+            <div class="metric"><b>18–27 ms</b><span>deterministic overhead per document</span></div>
+          </div>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>A wrong name or drug in a care note is a safety incident, so speech-to-text cannot go into a clinical record unchecked. This design refuses to guess: whatever it cannot verify goes to a person. That is what a care provider needs before it can automate note-taking.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>Run it on real, consented recordings; every figure so far is synthetic. The same guards fit any dictation with a fixed list of names and terms, such as clinics, legal notes or insurance calls.</p></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">AWS Bedrock</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">RapidFuzz</span><span class="tag">pytest</span></div>
+          <div class="pj__links"><a class="lnk" href="https://github.com/rohitarora80905-glitch/Clinical-Transcription-correction-pipeline" target="_blank" rel="noopener">Source (early prototype) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        </div>
       </article>
-      <article class="fcard spot" data-reveal style="--d:.1s">
-        <div class="fcard__ico"><svg class="ico-node" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 8l7 6-7 6M14 14h8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="8" r="2.6" fill="currentColor"/><circle cx="6" cy="20" r="2.6" fill="currentColor"/><circle cx="22" cy="14" r="2.6" fill="currentColor"/></svg></div>
-        <h3>LLM systems</h3>
-        <p>Evaluation gates, prompt caching, retrieval with citations, constrained decoding and deterministic guards around model output.</p>
+
+      <!-- PART GRADING -->
+      <article class="pj spot" id="p-grading" data-tilt="2.4" data-reveal style="--d:.08s">
+        <div class="pj__cover"><span class="pj__no">02 / PART GRADING</span><span class="pj__when">Oct 2026</span>
+          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset=".85" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ffc06a" stop-opacity=".95"/></linearGradient></defs>
+            <g transform="translate(46 58)"><rect class="lb" width="128" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:0" d="M180 4l5 5 9-12"/></g>
+            <g transform="translate(46 90)"><rect class="lb" width="98" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:1" d="M260 4l5 5 9-12"/></g>
+            <g transform="translate(46 122)"><rect class="lb" width="142" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:2" d="M220 4l5 5 9-12"/></g>
+            <g transform="translate(46 154)"><rect class="lb" width="110" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:3" d="M300 4l5 5 9-12"/></g>
+            <g transform="translate(46 186)"><rect class="lb" width="86" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:4" d="M180 4l5 5 9-12"/></g>
+            <rect class="scan" x="26" y="0" width="348" height="40"/>
+          </svg>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>AI part grading</h3>
+            <div class="pj__sub">OMT Manifest Reader 2.0, for an automotive parts platform</div>
+          </div>
+          <div class="badges"><span class="badge">Client work</span><span class="badge badge--plain">Code proprietary</span></div>
+          <p>Mechanics tick a printed manifest for each vehicle. This service reads the scan or phone photo and returns every part's SKU, status and grade with a confidence score and a review flag. OpenCV fits the checkbox grid row by row with RANSAC, two PaddleOCR models and a detector-based third reading vote on each SKU, and <b>MarkNet, a 1.9 MB CNN I trained, verifies every mark.</b> It runs fully offline behind a socket-level network block.</p>
+          <div class="metrics">
+            <div class="metric"><b>620 / 621</b><span>SKUs read on degraded scans (was 551)</span></div>
+            <div class="metric"><b>9 → 0</b><span>wrong auto-accepts</span></div>
+            <div class="metric"><b>196 → 21 s</b><span>for the 20-page test set</span></div>
+            <div class="metric"><b>≈0.8 s</b><span>per page on a laptop GPU</span></div>
+          </div>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>Every mis-read part number turns into a wrong listing, a return or a part nobody can find. With 620 of 621 read on the hard set and no wrong auto-accepts, a person checks only the rows the reader flags. Running offline means no cloud OCR service to pay for or send customer documents to.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>The same grid-fitting and mark-checking approach reads other hand-filled forms: inspection sheets, delivery notes and lab request forms.</p></div>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">PaddleOCR PP-OCRv6 / v5</span><span class="tag">OpenCV</span><span class="tag">CNN</span><span class="tag">FastAPI</span><span class="tag">Docker (CUDA)</span><span class="tag">pytest</span></div>
+        </div>
       </article>
-      <article class="fcard spot" data-reveal style="--d:.2s">
-        <div class="fcard__ico"><svg class="ico-scan" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="16" height="22" rx="3"/><path d="M10 9h8M10 19h5" opacity=".5"/><path class="sl" d="M3 14h22" stroke-width="2"/></svg></div>
-        <h3>Document AI</h3>
-        <p>OCR ensembles, classical vision, small CNN verifiers and services that run fully offline on the customer's own hardware.</p>
+
+      <!-- RIGHT PATH -->
+      <article class="pj spot" id="p-rightpath" data-tilt="2.4" data-reveal>
+        <div class="pj__cover"><span class="pj__no">03 / RIGHT PATH</span><span class="pj__when">2026</span>
+          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="eloG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d00"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs>
+            <path class="g" d="M40 60H372M40 100H372M40 140H372M40 180H372"/>
+            <line class="tg" x1="40" y1="78" x2="372" y2="78"/>
+            <text class="txt" x="372" y="70" text-anchor="end">PASS GATE</text>
+            <text class="txt" x="40" y="200">Q1</text><text class="txt" x="358" y="200">Q9</text>
+            <polyline class="elo" points="40,168 82,150 124,158 166,128 208,112 250,120 292,92 334,74 372,58"/>
+            <circle class="pt" style="--i:0" cx="40" cy="168"/><circle class="pt" style="--i:1" cx="82" cy="150"/><circle class="pt" style="--i:2" cx="124" cy="158"/><circle class="pt" style="--i:3" cx="166" cy="128"/><circle class="pt" style="--i:4" cx="208" cy="112"/><circle class="pt" style="--i:5" cx="250" cy="120"/><circle class="pt" style="--i:6" cx="292" cy="92"/><circle class="pt" style="--i:7" cx="334" cy="74"/><circle class="pt" style="--i:8" cx="372" cy="58"/>
+          </svg>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>Right Path</h3>
+            <div class="pj__sub">An AI interview engine for technical hiring</div>
+          </div>
+          <div class="badges"><span class="badge">Built at iSignTech</span><span class="badge badge--plain">Engine</span></div>
+          <p>It grades each résumé claim by evidence, places the candidate on a track and has an LLM write original questions from a knowledge graph of problem patterns. <b>No question reaches a candidate until a reference and a brute-force solution agree in a sandbox.</b> Difficulty adapts with an Elo-style ability estimate, and an AI follow-up interviewer asks candidates to explain their own code under changed constraints.</p>
+          <div class="metrics">
+            <div class="metric"><b>12+</b><span>hidden tests behind every question</span></div>
+            <div class="metric"><b>30</b><span>random cross-checks per question</span></div>
+            <div class="metric"><b>8</b><span>scored dimensions with pass gates</span></div>
+            <div class="metric"><b>4</b><span>candidate tracks</span></div>
+          </div>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>First-round technical interviews use up engineers' hours. Right Path gives every candidate a structured, adaptive interview and a scored report. Questions are written fresh, so answers can't be looked up, and each one is machine-verified, so a broken question never wastes an interview.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>Calibrate the difficulty and the pass gates on real interview data. Per-track gates also make the engine usable beyond hiring, for internal levelling, training checks and certification.</p></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic v2</span><span class="tag">SQLite</span><span class="tag">Judge0</span><span class="tag">Groq gpt-oss-120b</span><span class="tag">Ollama</span><span class="tag">Docker</span></div>
+        </div>
+      </article>
+
+      <!-- CADENCE -->
+      <article class="pj spot" id="p-cadence" data-tilt="2.4" data-reveal style="--d:.08s">
+        <div class="pj__cover"><span class="pj__no">04 / CADENCE</span><span class="pj__when">Jul – Oct 2026</span>
+          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g" d="M0 60H400M0 86H400M0 112H400M0 138H400M0 164H400M0 190H400"/>
+            <rect class="nt" style="--x:24" x="24" y="151" width="44" height="13" rx="4"/><rect class="nt" style="--x:72" x="72" y="125" width="30" height="13" rx="4"/><rect class="nt" style="--x:106" x="106" y="99" width="52" height="13" rx="4"/><rect class="nt" style="--x:128" x="128" y="177" width="64" height="13" rx="4"/><rect class="nt" style="--x:164" x="164" y="73" width="28" height="13" rx="4"/><rect class="nt" style="--x:198" x="198" y="99" width="40" height="13" rx="4"/><rect class="nt" style="--x:226" x="226" y="151" width="58" height="13" rx="4"/><rect class="nt" style="--x:244" x="244" y="47" width="34" height="13" rx="4"/><rect class="nt" style="--x:290" x="290" y="125" width="46" height="13" rx="4"/><rect class="nt" style="--x:318" x="318" y="73" width="30" height="13" rx="4"/><rect class="nt" style="--x:342" x="342" y="177" width="44" height="13" rx="4"/>
+            <line class="ph ph--g" x1="0" y1="38" x2="0" y2="204"/><line class="ph" x1="0" y1="38" x2="0" y2="204"/>
+          </svg>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>CADENCE</h3>
+            <div class="pj__sub">A music-language compiler and Glass-Box Studio</div>
+          </div>
+          <div class="badges"><span class="badge">Patent filed</span><span class="badge badge--plain">Team of 3</span></div>
+          <p>A complete compiler for a music language, written from scratch in pure Python, that emits Standard MIDI Files: a regex-to-DFA scanner, SLR(1), CLR(1) and LALR(1) tables from one grammar, three-address code, data-flow optimisation and graph-colouring allocation onto the 16 MIDI channels. <b>Every pass is checked to leave the note stream unchanged.</b> The patent covers a decoding engine that masks LLM tokens with the compiler's own tables, so each token keeps the score compilable and in time.</p>
+          <div class="metrics">
+            <div class="metric"><b>114</b><span>LALR(1) states, 0 conflicts</span></div>
+            <div class="metric"><b>13</b><span>optimisation passes</span></div>
+            <div class="metric"><b>61.8%</b><span>fewer executed instructions (showcase program)</span></div>
+            <div class="metric"><b>97</b><span>tests on the compiler</span></div>
+          </div>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>Any product that needs a model's output to be valid first time, whether code, a query, a config or a score, pays for retries and broken results. Masking the model's tokens with the compiler's own tables removes invalid output at the source, at about 9 ms per token here.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>The same engine can sit behind other formal languages. The first test used a very small model and 30 prompts per setting, so the next step is a full-size model and a larger test.</p></div>
+          </div>
+          <div class="tags"><span class="tag">Pure Python</span><span class="tag">DFA</span><span class="tag">LALR(1)</span><span class="tag">Data-flow optimisation</span><span class="tag">FastAPI</span><span class="tag">Web Audio</span><span class="tag">Groq</span></div>
+        </div>
+      </article>
+
+      <!-- SWARA -->
+      <article class="pj spot" id="p-swara" data-tilt="2.4" data-reveal>
+        <div class="pj__cover"><span class="pj__no">05 / SWARA</span><span class="pj__when">Aug – Oct 2026</span>
+          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <line class="ln" x1="0" y1="72" x2="400" y2="72"/><line class="ln" x1="0" y1="106" x2="400" y2="106"/><line class="ln" x1="0" y1="140" x2="400" y2="140"/>
+            <rect class="pk" style="--s:3.2s;--dl:0s" x="0" y="64" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:3.2s;--dl:-1.1s" x="0" y="64" width="24" height="16" rx="5"/><rect class="pk lost" style="--s:3.2s;--dl:-2.2s" x="0" y="64" width="24" height="16" rx="5"/>
+            <rect class="pk" style="--s:4.1s;--dl:-.6s" x="0" y="98" width="24" height="16" rx="5"/><rect class="pk" style="--s:4.1s;--dl:-2s" x="0" y="98" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:4.1s;--dl:-3.2s" x="0" y="98" width="24" height="16" rx="5"/>
+            <rect class="pk lost" style="--s:3.6s;--dl:-.3s" x="0" y="132" width="24" height="16" rx="5"/><rect class="pk" style="--s:3.6s;--dl:-1.5s" x="0" y="132" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:3.6s;--dl:-2.7s" x="0" y="132" width="24" height="16" rx="5"/>
+            <g id="swBars"></g>
+          </svg>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>SWARA</h3>
+            <div class="pj__sub">Secure, adaptive real-time audio over UDP</div>
+          </div>
+          <div class="badges"><span class="badge">Patent filed</span><span class="badge badge--plain">Team of 3</span></div>
+          <p>A voice-chat system built directly on UDP. A per-frame Perceptual Importance score, carried as authenticated header metadata, steers error correction, replica placement and playout depth. <b>I designed and built the perceptual analyser, the Reed–Solomon scheduler with anchor replicas against burst loss, the IMA-ADPCM codec and the loss experiments.</b></p>
+          <div class="metrics">
+            <div class="metric"><b>133 µs</b><span>to score each 20 ms frame</span></div>
+            <div class="metric"><b>+0.29</b><span>best predicted MOS gain at 5–25% loss</span></div>
+            <div class="metric"><b>≈17%</b><span>fewer redundant bytes than uniform FEC</span></div>
+            <div class="metric"><b>397 B</b><span>login in 2 round trips</span></div>
+          </div>
+          <div class="metrics__note">Quality figures are predicted by the ITU-T G.107 model, not by listeners.</div>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>Voice products lose users when calls break up, and redundancy costs bandwidth on every call. SWARA protects the speech a listener would miss and skips silence. In the project's tests it matched or beat evenly spread protection with about 17% fewer redundant bytes.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>Listening tests with real people, because quality so far is predicted by the ITU-T G.107 model. The importance score could also tell a speech-to-text service which audio to protect first.</p></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">UDP</span><span class="tag">Reed–Solomon FEC</span><span class="tag">X25519</span><span class="tag">ChaCha20-Poly1305</span><span class="tag">ITU-T G.107</span><span class="tag">NumPy</span></div>
+        </div>
+      </article>
+
+      <!-- CDI -->
+      <article class="pj spot" id="p-rag" data-tilt="2.4" data-reveal style="--d:.08s">
+        <div class="pj__cover"><span class="pj__no">06 / CLINICAL RAG</span><span class="pj__when">May – Jun 2026</span>
+          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect class="doc" x="34" y="52" width="44" height="34" rx="6"/><rect class="doc" x="34" y="100" width="44" height="34" rx="6"/><rect class="doc" x="34" y="148" width="44" height="34" rx="6"/>
+            <path class="g" d="M42 64h28M42 72h20M42 112h28M42 120h20M42 160h28M42 168h20"/>
+            <path class="flow" d="M78 69C130 69 140 117 184 117"/><path class="flow" d="M78 117H184"/><path class="flow" d="M78 165C130 165 140 117 184 117"/>
+            <circle class="ring" cx="200" cy="117" r="16"/><circle class="hub" cx="200" cy="117" r="16"/>
+            <path class="flow" d="M216 117H262"/>
+            <rect class="doc" x="262" y="76" width="108" height="82" rx="10"/>
+            <path class="g" d="M276 96h80M276 110h66M276 124h74"/>
+            <rect class="cite" x="276" y="136" width="26" height="14" rx="4"/><rect class="cite" x="308" y="136" width="26" height="14" rx="4"/>
+            <text class="txt" x="289" y="146.500" text-anchor="middle" fill="#ffb454">[1]</text><text class="txt" x="321" y="146.500" text-anchor="middle">[2]</text>
+          </svg>
+        </div>
+        <div class="pj__body">
+          <div>
+            <h3>Clinical Document Intelligence</h3>
+            <div class="pj__sub">Question answering over clinical and regulatory PDFs</div>
+          </div>
+          <div class="badges"><span class="badge">Live demo</span><span class="badge badge--plain">Open source</span></div>
+          <p>Retrieval-augmented question answering over FDA approvals, PubMed papers and ClinicalTrials.gov summaries. <b>Every answer is cited back to its source document.</b> Generation runs on Groq (GPT-OSS-120B) or Ollama (Llama 3, Mistral, Gemma) behind a streaming single-page chat UI, and RAGAS measures retrieval precision and answer faithfulness.</p>
+          <div class="vf">
+            <div class="vf__c vf__c--v"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Business value</div><p>Teams in pharma search approvals, papers and trial summaries by hand. This answers in plain language and cites the source document, so an answer can be checked in seconds and not taken on trust.</p></div>
+            <div class="vf__c vf__c--n"><div class="vf__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Where it goes next</div><p>The same pipeline works over any private document set, such as contracts, policies or operating procedures. Next come access control and a larger evaluation set.</p></div>
+          </div>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence-Transformers</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">FastAPI</span><span class="tag">RAGAS</span></div>
+          <div class="pj__links">
+            <a class="lnk" href="https://github.com/rohitarora80905-glitch/Clinical-Document-Intelligence" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="lnk" href="https://huggingface.co/spaces/RohitArora80905/claramed-clinical-intelligence" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="more-h" data-reveal>Earlier work</h3>
+    <div class="more">
+      <article class="mc spot" data-reveal style="--d:0s">
+        <h3>RAG Chatbot SaaS Platform</h3>
+        <p>Multi-tenant, white-label RAG chatbots: upload a knowledge base, then embed a live chat widget with one script tag. One Qdrant collection per chatbot keeps tenants apart.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span></div>
+        <a class="lnk" href="https://github.com/rohitarora80905-glitch/rag_chatbot" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
+      <article class="mc spot" data-reveal style="--d:.08s">
+        <h3>Stock Price Prediction</h3>
+        <p>A stacked LSTM with temporal attention over price and volume series, with RSI, MACD, Bollinger Band and moving-average features and reusable training and inference pipelines.</p>
+        <div class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">LSTM</span><span class="tag">yfinance</span></div>
+        <a class="lnk" href="https://github.com/rohitarora80905-glitch/stock-predictor" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
+      <article class="mc spot" data-reveal style="--d:.16s">
+        <h3>AutoGuard AI</h3>
+        <p>LLM-driven pull-request review that judges and fixes code, learns from past merge outcomes and gates releases on assessed quality and test coverage.</p>
+        <div class="tags"><span class="tag">LLM APIs</span><span class="tag">Docker</span><span class="tag">GitHub</span></div>
+        <a class="lnk" href="https://github.com/ADITYACHHABRA1707/autoguard-ai" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </article>
     </div>
   </div>
@@ -763,7 +1474,7 @@ html:not(.js) .lw{color:var(--ink)}
 
 <!-- ================= EXPERIENCE ================= -->
 <section class="sec" id="experience">
-  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">03</div>
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">05</div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-kicker" data-reveal><i></i>Experience</div>
@@ -830,218 +1541,9 @@ html:not(.js) .lw{color:var(--ink)}
   </div>
 </section>
 
-<!-- ================= WORK ================= -->
-<section class="sec" id="work">
-  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">04</div>
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-kicker" data-reveal><i></i>Selected work</div>
-      <h2 class="sec-title" data-split>Six systems, each <em>measured.</em></h2>
-      <p class="sec-lede" data-reveal>Every figure below comes from the project's own tests. Where a test used synthetic data, it says so.</p>
-    </div>
-    <div class="work">
-
-      <!-- CADENCE -->
-      <article class="pj spot" data-reveal>
-        <div class="pj__cover"><span class="pj__no">01 / CADENCE</span><span class="pj__when">Jul – Oct 2026</span>
-          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path class="g" d="M0 60H400M0 86H400M0 112H400M0 138H400M0 164H400M0 190H400"/>
-            <rect class="nt" style="--x:24" x="24" y="151" width="44" height="13" rx="4"/><rect class="nt" style="--x:72" x="72" y="125" width="30" height="13" rx="4"/><rect class="nt" style="--x:106" x="106" y="99" width="52" height="13" rx="4"/><rect class="nt" style="--x:128" x="128" y="177" width="64" height="13" rx="4"/><rect class="nt" style="--x:164" x="164" y="73" width="28" height="13" rx="4"/><rect class="nt" style="--x:198" x="198" y="99" width="40" height="13" rx="4"/><rect class="nt" style="--x:226" x="226" y="151" width="58" height="13" rx="4"/><rect class="nt" style="--x:244" x="244" y="47" width="34" height="13" rx="4"/><rect class="nt" style="--x:290" x="290" y="125" width="46" height="13" rx="4"/><rect class="nt" style="--x:318" x="318" y="73" width="30" height="13" rx="4"/><rect class="nt" style="--x:342" x="342" y="177" width="44" height="13" rx="4"/>
-            <line class="ph ph--g" x1="0" y1="38" x2="0" y2="204"/><line class="ph" x1="0" y1="38" x2="0" y2="204"/>
-          </svg>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>CADENCE</h3>
-            <div class="pj__sub">A music-language compiler and Glass-Box Studio</div>
-          </div>
-          <div class="badges"><span class="badge">Patent filed</span><span class="badge badge--plain">Team of 3</span></div>
-          <p>A complete compiler for a music language, written from scratch in pure Python, that emits Standard MIDI Files: a regex-to-DFA scanner, SLR(1), CLR(1) and LALR(1) tables from one grammar, three-address code, data-flow optimisation and graph-colouring allocation onto the 16 MIDI channels. <b>Every pass is checked to leave the note stream unchanged.</b> The patent covers a decoding engine that masks LLM tokens with the compiler's own tables, so each token keeps the score compilable and in time.</p>
-          <div class="metrics">
-            <div class="metric"><b>114</b><span>LALR(1) states, 0 conflicts</span></div>
-            <div class="metric"><b>13</b><span>optimisation passes</span></div>
-            <div class="metric"><b>61.8%</b><span>fewer executed instructions (showcase program)</span></div>
-            <div class="metric"><b>97</b><span>tests on the compiler</span></div>
-          </div>
-          <div class="tags"><span class="tag">Pure Python</span><span class="tag">DFA</span><span class="tag">LALR(1)</span><span class="tag">Data-flow optimisation</span><span class="tag">FastAPI</span><span class="tag">Web Audio</span><span class="tag">Groq</span></div>
-        </div>
-      </article>
-
-      <!-- SWARA -->
-      <article class="pj spot" data-reveal style="--d:.08s">
-        <div class="pj__cover"><span class="pj__no">02 / SWARA</span><span class="pj__when">Aug – Oct 2026</span>
-          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <line class="ln" x1="0" y1="72" x2="400" y2="72"/><line class="ln" x1="0" y1="106" x2="400" y2="106"/><line class="ln" x1="0" y1="140" x2="400" y2="140"/>
-            <rect class="pk" style="--s:3.2s;--dl:0s" x="0" y="64" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:3.2s;--dl:-1.1s" x="0" y="64" width="24" height="16" rx="5"/><rect class="pk lost" style="--s:3.2s;--dl:-2.2s" x="0" y="64" width="24" height="16" rx="5"/>
-            <rect class="pk" style="--s:4.1s;--dl:-.6s" x="0" y="98" width="24" height="16" rx="5"/><rect class="pk" style="--s:4.1s;--dl:-2s" x="0" y="98" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:4.1s;--dl:-3.2s" x="0" y="98" width="24" height="16" rx="5"/>
-            <rect class="pk lost" style="--s:3.6s;--dl:-.3s" x="0" y="132" width="24" height="16" rx="5"/><rect class="pk" style="--s:3.6s;--dl:-1.5s" x="0" y="132" width="24" height="16" rx="5"/><rect class="pk fec" style="--s:3.6s;--dl:-2.7s" x="0" y="132" width="24" height="16" rx="5"/>
-            <g id="swBars"></g>
-          </svg>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>SWARA</h3>
-            <div class="pj__sub">Secure, adaptive real-time audio over UDP</div>
-          </div>
-          <div class="badges"><span class="badge">Patent filed</span><span class="badge badge--plain">Team of 3</span></div>
-          <p>A voice-chat system built directly on UDP. A per-frame Perceptual Importance score, carried as authenticated header metadata, steers error correction, replica placement and playout depth. <b>I designed and built the perceptual analyser, the Reed–Solomon scheduler with anchor replicas against burst loss, the IMA-ADPCM codec and the loss experiments.</b></p>
-          <div class="metrics">
-            <div class="metric"><b>133 µs</b><span>to score each 20 ms frame</span></div>
-            <div class="metric"><b>+0.29</b><span>best predicted MOS gain at 5–25% loss</span></div>
-            <div class="metric"><b>≈17%</b><span>fewer redundant bytes than uniform FEC</span></div>
-            <div class="metric"><b>397 B</b><span>login in 2 round trips</span></div>
-          </div>
-          <div class="metrics__note">Quality figures are predicted by the ITU-T G.107 model, not by listeners.</div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">UDP</span><span class="tag">Reed–Solomon FEC</span><span class="tag">X25519</span><span class="tag">ChaCha20-Poly1305</span><span class="tag">ITU-T G.107</span><span class="tag">NumPy</span></div>
-        </div>
-      </article>
-
-      <!-- PART GRADING -->
-      <article class="pj spot" data-reveal>
-        <div class="pj__cover"><span class="pj__no">03 / PART GRADING</span><span class="pj__when">Oct 2026</span>
-          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset=".85" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ffc06a" stop-opacity=".95"/></linearGradient></defs>
-            <g transform="translate(46 58)"><rect class="lb" width="128" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:0" d="M180 4l5 5 9-12"/></g>
-            <g transform="translate(46 90)"><rect class="lb" width="98" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:1" d="M260 4l5 5 9-12"/></g>
-            <g transform="translate(46 122)"><rect class="lb" width="142" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:2" d="M220 4l5 5 9-12"/></g>
-            <g transform="translate(46 154)"><rect class="lb" width="110" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:3" d="M300 4l5 5 9-12"/></g>
-            <g transform="translate(46 186)"><rect class="lb" width="86" height="8" rx="4"/><rect class="bx" x="176" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="216" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="256" y="-6" width="20" height="20" rx="5"/><rect class="bx" x="296" y="-6" width="20" height="20" rx="5"/><path class="tk" style="--i:4" d="M180 4l5 5 9-12"/></g>
-            <rect class="scan" x="26" y="0" width="348" height="40"/>
-          </svg>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>AI part grading</h3>
-            <div class="pj__sub">OMT Manifest Reader 2.0, for an automotive parts platform</div>
-          </div>
-          <div class="badges"><span class="badge">Client work</span><span class="badge badge--plain">Code proprietary</span></div>
-          <p>Mechanics tick a printed manifest for each vehicle. This service reads the scan or phone photo and returns every part's SKU, status and grade with a confidence score and a review flag. OpenCV fits the checkbox grid row by row with RANSAC, two PaddleOCR models and a detector-based third reading vote on each SKU, and <b>MarkNet, a 1.9 MB CNN I trained, verifies every mark.</b> It runs fully offline behind a socket-level network block.</p>
-          <div class="metrics">
-            <div class="metric"><b>620 / 621</b><span>SKUs read on degraded scans (was 551)</span></div>
-            <div class="metric"><b>9 → 0</b><span>wrong auto-accepts</span></div>
-            <div class="metric"><b>196 → 21 s</b><span>for the 20-page test set</span></div>
-            <div class="metric"><b>≈0.8 s</b><span>per page on a laptop GPU</span></div>
-          </div>
-          <div class="tags"><span class="tag">PyTorch</span><span class="tag">PaddleOCR PP-OCRv6 / v5</span><span class="tag">OpenCV</span><span class="tag">CNN</span><span class="tag">FastAPI</span><span class="tag">Docker (CUDA)</span><span class="tag">pytest</span></div>
-        </div>
-      </article>
-
-      <!-- RIGHT PATH -->
-      <article class="pj spot" data-reveal style="--d:.08s">
-        <div class="pj__cover"><span class="pj__no">04 / RIGHT PATH</span><span class="pj__when">2026</span>
-          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><linearGradient id="eloG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d00"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs>
-            <path class="g" d="M40 60H372M40 100H372M40 140H372M40 180H372"/>
-            <line class="tg" x1="40" y1="78" x2="372" y2="78"/>
-            <text class="txt" x="372" y="70" text-anchor="end">PASS GATE</text>
-            <text class="txt" x="40" y="200">Q1</text><text class="txt" x="358" y="200">Q9</text>
-            <polyline class="elo" points="40,168 82,150 124,158 166,128 208,112 250,120 292,92 334,74 372,58"/>
-            <circle class="pt" style="--i:0" cx="40" cy="168"/><circle class="pt" style="--i:1" cx="82" cy="150"/><circle class="pt" style="--i:2" cx="124" cy="158"/><circle class="pt" style="--i:3" cx="166" cy="128"/><circle class="pt" style="--i:4" cx="208" cy="112"/><circle class="pt" style="--i:5" cx="250" cy="120"/><circle class="pt" style="--i:6" cx="292" cy="92"/><circle class="pt" style="--i:7" cx="334" cy="74"/><circle class="pt" style="--i:8" cx="372" cy="58"/>
-          </svg>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>Right Path</h3>
-            <div class="pj__sub">An AI interview engine for technical hiring</div>
-          </div>
-          <div class="badges"><span class="badge">Built at iSignTech</span><span class="badge badge--plain">Engine</span></div>
-          <p>It grades each résumé claim by evidence, places the candidate on a track and has an LLM write original questions from a knowledge graph of problem patterns. <b>No question reaches a candidate until a reference and a brute-force solution agree in a sandbox.</b> Difficulty adapts with an Elo-style ability estimate, and an AI follow-up interviewer asks candidates to explain their own code under changed constraints.</p>
-          <div class="metrics">
-            <div class="metric"><b>12+</b><span>hidden tests behind every question</span></div>
-            <div class="metric"><b>30</b><span>random cross-checks per question</span></div>
-            <div class="metric"><b>8</b><span>scored dimensions with pass gates</span></div>
-            <div class="metric"><b>4</b><span>candidate tracks</span></div>
-          </div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic v2</span><span class="tag">SQLite</span><span class="tag">Judge0</span><span class="tag">Groq gpt-oss-120b</span><span class="tag">Ollama</span><span class="tag">Docker</span></div>
-        </div>
-      </article>
-
-      <!-- CTCP -->
-      <article class="pj spot" data-reveal>
-        <div class="pj__cover"><span class="pj__no">05 / CTCP</span><span class="pj__when">Apr – Dec 2026</span>
-          <div class="rz" aria-hidden="true">
-            <div class="rz__row"><span class="rz__k">heard</span><span class="rz__v" id="rzIn">Norah Doil</span></div>
-            <div class="rungs" id="rungs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
-            <div class="rz__cap">six-rung census ladder</div>
-            <div class="rz__row rz__row--out"><span class="rz__k">census</span><span class="rz__v" id="rzOut">Nóra Doyle</span><span class="rz__ok">match</span></div>
-          </div>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>Clinical Transcription Correction Pipeline</h3>
-            <div class="pj__sub">Structured clinical notes with guarantees a prompt can't give</div>
-          </div>
-          <div class="badges"><span class="badge">Team of 2</span><span class="badge badge--plain">Synthetic evaluation</span></div>
-          <p>A stateless service that structures speech-recognised care-home dictation into clinical JSON with two LLM calls per document. Deterministic stages around them (lexicon sealing, a six-rung census-resolution ladder, identity anchoring, six integrity guards) enforce three invariants: <b>no invented name, no omitted client, no altered verified term.</b></p>
-          <div class="metrics">
-            <div class="metric"><b>98.8%</b><span>of 845 corrupted names resolved</span></div>
-            <div class="metric"><b>0</b><span>matched to the wrong person</span></div>
-            <div class="metric"><b>95.5%</b><span>of single-edit drug misspellings repaired</span></div>
-            <div class="metric"><b>18–27 ms</b><span>deterministic overhead per document</span></div>
-          </div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">AWS Bedrock</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">RapidFuzz</span><span class="tag">pytest</span></div>
-          <div class="pj__links"><a class="lnk" href="https://github.com/rohitarora80905-glitch/Clinical-Transcription-correction-pipeline" target="_blank" rel="noopener">Source (early prototype) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-        </div>
-      </article>
-
-      <!-- CDI -->
-      <article class="pj spot" data-reveal style="--d:.08s">
-        <div class="pj__cover"><span class="pj__no">06 / CLINICAL RAG</span><span class="pj__when">May – Jun 2026</span>
-          <svg class="cv" viewBox="0 0 400 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect class="doc" x="34" y="52" width="44" height="34" rx="6"/><rect class="doc" x="34" y="100" width="44" height="34" rx="6"/><rect class="doc" x="34" y="148" width="44" height="34" rx="6"/>
-            <path class="g" d="M42 64h28M42 72h20M42 112h28M42 120h20M42 160h28M42 168h20"/>
-            <path class="flow" d="M78 69C130 69 140 117 184 117"/><path class="flow" d="M78 117H184"/><path class="flow" d="M78 165C130 165 140 117 184 117"/>
-            <circle class="ring" cx="200" cy="117" r="16"/><circle class="hub" cx="200" cy="117" r="16"/>
-            <path class="flow" d="M216 117H262"/>
-            <rect class="doc" x="262" y="76" width="108" height="82" rx="10"/>
-            <path class="g" d="M276 96h80M276 110h66M276 124h74"/>
-            <rect class="cite" x="276" y="136" width="26" height="14" rx="4"/><rect class="cite" x="308" y="136" width="26" height="14" rx="4"/>
-            <text class="txt" x="289" y="146.500" text-anchor="middle" fill="#ffb454">[1]</text><text class="txt" x="321" y="146.500" text-anchor="middle">[2]</text>
-          </svg>
-        </div>
-        <div class="pj__body">
-          <div>
-            <h3>Clinical Document Intelligence</h3>
-            <div class="pj__sub">Question answering over clinical and regulatory PDFs</div>
-          </div>
-          <div class="badges"><span class="badge">Live demo</span><span class="badge badge--plain">Open source</span></div>
-          <p>Retrieval-augmented question answering over FDA approvals, PubMed papers and ClinicalTrials.gov summaries. <b>Every answer is cited back to its source document.</b> Generation runs on Groq (GPT-OSS-120B) or Ollama (Llama 3, Mistral, Gemma) behind a streaming single-page chat UI, and RAGAS measures retrieval precision and answer faithfulness.</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence-Transformers</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">FastAPI</span><span class="tag">RAGAS</span></div>
-          <div class="pj__links">
-            <a class="lnk" href="https://github.com/rohitarora80905-glitch/Clinical-Document-Intelligence" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <a class="lnk" href="https://huggingface.co/spaces/RohitArora80905/claramed-clinical-intelligence" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="more-h" data-reveal>Earlier work</h3>
-    <div class="more">
-      <article class="mc spot" data-reveal style="--d:0s">
-        <h3>RAG Chatbot SaaS Platform</h3>
-        <p>Multi-tenant, white-label RAG chatbots: upload a knowledge base, then embed a live chat widget with one script tag. One Qdrant collection per chatbot keeps tenants apart.</p>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span></div>
-        <a class="lnk" href="https://github.com/rohitarora80905-glitch/rag_chatbot" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-      <article class="mc spot" data-reveal style="--d:.08s">
-        <h3>Stock Price Prediction</h3>
-        <p>A stacked LSTM with temporal attention over price and volume series, with RSI, MACD, Bollinger Band and moving-average features and reusable training and inference pipelines.</p>
-        <div class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">LSTM</span><span class="tag">yfinance</span></div>
-        <a class="lnk" href="https://github.com/rohitarora80905-glitch/stock-predictor" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-      <article class="mc spot" data-reveal style="--d:.16s">
-        <h3>AutoGuard AI</h3>
-        <p>LLM-driven pull-request review that judges and fixes code, learns from past merge outcomes and gates releases on assessed quality and test coverage.</p>
-        <div class="tags"><span class="tag">LLM APIs</span><span class="tag">Docker</span><span class="tag">GitHub</span></div>
-        <a class="lnk" href="https://github.com/ADITYACHHABRA1707/autoguard-ai" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PATENTS ================= -->
 <section class="sec" id="patents">
-  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">05</div>
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">06</div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-kicker" data-reveal><i></i>Patents</div>
@@ -1068,7 +1570,7 @@ html:not(.js) .lw{color:var(--ink)}
 
 <!-- ================= SKILLS ================= -->
 <section class="sec" id="skills">
-  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">06</div>
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">07</div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-kicker" data-reveal><i></i>Skills</div>
@@ -1090,7 +1592,7 @@ html:not(.js) .lw{color:var(--ink)}
 
 <!-- ================= EDUCATION ================= -->
 <section class="sec sec--tight" id="education">
-  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">07</div>
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">08</div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-kicker" data-reveal><i></i>Education</div>
@@ -1123,7 +1625,7 @@ html:not(.js) .lw{color:var(--ink)}
     <div class="avatar" data-reveal="scale"><span class="avatar__ring"></span><div class="avatar__img"><img src="pfp.jpg" alt="" width="780" height="828" loading="lazy" decoding="async"></div><i title="Open to work"></i></div>
     <div class="sec-kicker" data-reveal><i></i>Contact</div>
     <h2 class="contact__title" data-split>Have a problem that has to be <em>right?</em></h2>
-    <p class="contact__sub" data-reveal>I'm open to remote AI/ML roles, internships and contracts. Email is the fastest way to reach me.</p>
+    <p class="contact__sub" data-reveal>I'm looking for software engineering work with AI/ML at the centre, though not only that: roles, internships and contracts, all remote. Email is the fastest way to reach me.</p>
     <div class="contact__cta" data-reveal>
       <a class="btn btn--primary" href="mailto:rohitarora80905@gmail.com" data-magnetic>Email me
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
@@ -1145,7 +1647,7 @@ html:not(.js) .lw{color:var(--ink)}
   <div class="big-mq" aria-hidden="true"><div class="mq__row"><div class="mq__track" data-mq><span class="f">Let's talk</span><span>Let's build</span><span class="f">Let's talk</span><span>Let's build</span></div></div></div>
   <div class="container foot">
     <span>© 2026 Rohit Arora</span>
-    <span>Hand-coded in HTML, CSS and JavaScript</span>
+    <span>Plain HTML, CSS and JavaScript · no frameworks</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </section>
@@ -1156,6 +1658,33 @@ html:not(.js) .lw{color:var(--ink)}
   <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
 </a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="dlg" id="tldr" aria-labelledby="tldrT">
+  <div class="dlg__in">
+    <div class="dlg__top">
+      <div class="dlg__av"><img src="pfp.jpg" alt="" width="780" height="828" loading="lazy" decoding="async"></div>
+      <div><h2 id="tldrT">Rohit Arora</h2><p>Software Engineer · AI-first, not AI-only</p></div>
+      <button class="dlg__x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="dlg__lead">I build software where a wrong answer costs something, and I don't ship a change until a test says it's better. I'm a third-year B.Tech student at VIT (CGPA 9.13), working part-time and remote for Ordis Healthcare in Dublin and iSignTech in Bengaluru.</p>
+    <div class="dlg__k">Three things to know</div>
+    <ol>
+      <li><b>Lead developer on a clinical speech-to-text pipeline.</b> I built its name resolver, the audio front-end for Whisper and the acceptance tool that decides whether a change ships.</li>
+      <li><b>Part-grading AI for an automotive parts platform.</b> It reads 620 of 621 part numbers on a degraded-scan test set, with zero wrong auto-accepts.</li>
+      <li><b>A compiler and a voice transport written from scratch,</b> each in a team of three, with a patent filed from each.</li>
+    </ol>
+    <div class="dlg__k">A good fit for</div>
+    <div class="dlg__fit"><span>AI / ML engineering</span><span>LLM and speech systems</span><span>Backend engineering</span><span>Evaluation and reliability</span></div>
+    <div class="dlg__k">Where and how</div>
+    <p class="dlg__where">India (UTC+5:30) · remote · roles, internships and contracts</p>
+    <div class="dlg__cta">
+      <a class="btn btn--primary" href="mailto:rohitarora80905@gmail.com">Email me
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a class="btn btn--ghost btn--dl" href="Rohit_Arora_Resume.pdf" download>Résumé
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a>
+      <a class="btn btn--ghost" href="#work">See the work</a>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -1276,26 +1805,153 @@ html:not(.js) .lw{color:var(--ink)}
   window.addEventListener('scroll', queueSweep, { passive: true });
   window.addEventListener('resize', queueSweep, { passive: true });
 
-  /* ---------- typed line ---------- */
+  /* ---------- decode effect: text resolves out of random glyphs ---------- */
+  const GLYPHS = '<>-_\\/[]{}=+*^?#01';
+  const scramble = (el, text, dur) => {
+    if (reduce) { el.textContent = text; return; }
+    const from = el.textContent, len = Math.max(from.length, text.length), t0 = performance.now(), d = dur || 700;
+    const q = Array.from({ length: len }, (_, i) => ({ a: from[i] || '', b: text[i] || '', s: Math.random() * 0.4, e: 0.45 + Math.random() * 0.55, g: '' }));
+    cancelAnimationFrame(el._sc); let fr = 0;
+    const f = now => {
+      const k = Math.min(1, (now - t0) / d); let out = ''; fr++;
+      for (const c of q) {
+        if (k >= c.e) out += c.b;
+        else if (k >= c.s) { if (!c.g || fr % 3 === 0) c.g = c.b === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]; out += c.g; }
+        else out += c.a;
+      }
+      el.textContent = out;
+      if (k < 1) el._sc = requestAnimationFrame(f); else el.textContent = text;
+    };
+    el._sc = requestAnimationFrame(f);
+  };
+
+  /* ---------- role line: cycles through what I build ---------- */
   const typed = $('#typed'); let startTyping = () => {};
   if (typed && !reduce) {
-    const words = JSON.parse(typed.dataset.words); let wi = 0, ci = 0, del = false;
-    typed.textContent = '';
-    const heroEl = $('.hero');
-    const step = () => {
-      if (heroEl && heroEl.classList.contains('is-off')) { setTimeout(step, 600); return; }  // no typing while the hero is off screen
-      const w = words[wi]; typed.textContent = w.slice(0, ci);
-      if (!del && ci < w.length) { ci++; setTimeout(step, 34 + Math.random() * 38); }
-      else if (!del) { del = true; setTimeout(step, 1900); }
-      else if (ci > 0) { ci--; setTimeout(step, 16); }
-      else { del = false; wi = (wi + 1) % words.length; setTimeout(step, 280); }
+    const words = JSON.parse(typed.dataset.words), heroEl = $('.hero'); let wi = 0;
+    const next = () => {
+      if (!(heroEl && heroEl.classList.contains('is-off'))) { wi = (wi + 1) % words.length; scramble(typed, words[wi], 760); }
+      setTimeout(next, 2700);
     };
-    startTyping = () => setTimeout(step, 900);
+    startTyping = () => setTimeout(next, 2500);
   }
 
-  /* ---------- hero canvas: waveform ribbons + embers ---------- */
-  const canvas = $('#heroCanvas'); let startCanvas = () => {};
-  if (canvas && canvas.getContext) {
+  /* section labels decode as they scroll into view */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const kio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; kio.unobserve(e.target);
+      const s = e.target.querySelector('.kick'); if (s) { const t = s.dataset.t; s.textContent = t.replace(/\S/g, '_'); scramble(s, t, 900); }
+    }), { threshold: 0.6 });
+    $$('.sec-kicker').forEach(k => {
+      const n = Array.from(k.childNodes).find(x => x.nodeType === 3 && x.textContent.trim());
+      if (!n) return;
+      const s = document.createElement('span'); s.className = 'kick'; s.dataset.t = n.textContent.trim(); s.textContent = s.dataset.t;
+      k.replaceChild(s, n); kio.observe(k);
+    });
+  }
+
+  /* ---------- hero background: a WebGL field of points that moves like a signal.
+     Falls back to the 2D waveform ribbons when WebGL is not available. ---------- */
+  let startCanvas = () => {};
+  const glCanvas = $('#heroGL'), canvas = $('#heroCanvas'), heroBox = $('.hero');
+
+  const initGL = () => {
+    if (!glCanvas || !glCanvas.getContext) return false;
+    let gl = null;
+    try { gl = glCanvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    const VS = [
+      'attribute vec2 a;',
+      'uniform float t; uniform vec2 res; uniform vec3 m; uniform float sc; uniform float dpr; uniform float ax;',
+      'varying float va; varying float vh;',
+      'void main(){',
+      '  float z = a.y, wz = 0.42 + z * 3.3;',
+      '  float x = a.x * (1.6 + z * 4.4) * ax;',
+      '  float h = sin(x * 1.9 + t * 0.8 + z * 5.0) * 0.105 + sin(x * 4.3 - t * 1.25 + z * 2.4) * 0.045 + sin(z * 8.0 - t * 0.6 + x) * 0.035;',
+      '  float d = distance(vec2(x, z * 3.3), m.xy);',
+      '  h += m.z * 0.16 * exp(-d * d * 2.4) * cos(d * 7.5 - t * 4.2);',
+      '  h *= 1.0 - sc * 0.7;',
+      '  vec2 p = vec2(x, -0.62 + h) * 1.25 / wz;',
+      '  p.x *= res.y / res.x;',
+      '  gl_Position = vec4(p.x, p.y + 0.3, 0.0, 1.0);',
+      '  float near = 1.0 - z;',
+      '  gl_PointSize = max(1.0, (1.1 + near * near * 2.8 + h * 9.0) * dpr * res.y / 900.0);',
+      '  vh = h;',
+      '  va = (0.2 + near * 0.7) * smoothstep(0.0, 0.14, z) * smoothstep(1.0, 0.78, z) * (0.55 + 0.45 * smoothstep(-0.1, 0.16, h)) * (1.0 - sc);',
+      '  va *= mix(1.0, mix(0.4, 1.0, smoothstep(-0.95, 0.2, p.x)), step(0.999, ax));',
+      '}'].join('\n');
+    const FS = [
+      'precision mediump float;',
+      'varying float va; varying float vh;',
+      'void main(){',
+      '  vec2 c = gl_PointCoord - 0.5; float r = dot(c, c);',
+      '  if (r > 0.25) discard;',
+      '  float al = va * smoothstep(0.25, 0.02, r);',
+      '  vec3 col = mix(vec3(1.0, 0.33, 0.02), vec3(1.0, 0.80, 0.46), clamp(vh * 4.5 + 0.45, 0.0, 1.0));',
+      '  gl_FragColor = vec4(col * al, al);',
+      '}'].join('\n');
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return false;
+    const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    const U = n => gl.getUniformLocation(prog, n), uT = U('t'), uRes = U('res'), uM = U('m'), uSc = U('sc'), uDpr = U('dpr'), uAx = U('ax');
+    const buf = gl.createBuffer(), loc = gl.getAttribLocation(prog, 'a');
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+
+    let count = 0, w = 0, h = 0, dpr = 1, t = 2, last = 0, running = false, visible = true, dead = false;
+    let mx = 0, mz = 2, ms = 0, tx = 0, tz = 2, ts = 0, sc = 0;
+    const grid = () => {
+      const small = w < 760, cols = small ? 92 : 190, rows = small ? 42 : 64, arr = new Float32Array(cols * rows * 2); let k = 0;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { arr[k++] = (c / (cols - 1)) * 2 - 1; arr[k++] = Math.pow(r / (rows - 1), 1.35); }
+      gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); count = cols * rows;
+    };
+    const frame = () => {
+      if (dead) return;
+      mx = lerp(mx, tx, 0.08); mz = lerp(mz, tz, 0.08); ms = lerp(ms, ts, 0.05);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uT, t); gl.uniform2f(uRes, glCanvas.width, glCanvas.height); gl.uniform3f(uM, mx, mz, ms);
+      gl.uniform1f(uSc, sc); gl.uniform1f(uDpr, dpr); gl.uniform1f(uAx, Math.min(1, (w / Math.max(1, h)) * 1.15));
+      gl.drawArrays(gl.POINTS, 0, count);
+    };
+    const resize = () => {
+      const nw = glCanvas.clientWidth, nh = glCanvas.clientHeight; if (!nw || !nh) return;
+      const grew = (nw < 760) !== (w < 760) || !count; w = nw; h = nh; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      glCanvas.width = Math.round(w * dpr); glCanvas.height = Math.round(h * dpr);
+      if (grew) grid();
+      if (!running) frame();
+    };
+    const loop = now => {
+      if (!running) return;
+      const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt;
+      frame(); requestAnimationFrame(loop);
+    };
+    const setRun = on => {
+      const want = on && visible && !document.hidden && !reduce && !dead;
+      if (want && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } else if (!want) running = false;
+    };
+    /* pointer position mapped onto the wave's own plane, so the ripple starts under the cursor */
+    window.addEventListener('pointermove', e => {
+      const r = glCanvas.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) { ts = 0; return; }
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = 1 - ((e.clientY - r.top) / r.height) * 2;
+      const wz = ny < 0.08 ? clamp(-0.775 / (ny - 0.3), 0.42, 3.72) : 3.72;
+      tx = nx * (r.width / r.height) * wz / 1.25; tz = wz - 0.42; ts = 1;
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { ts = 0; });
+    window.addEventListener('scroll', () => { sc = clamp(window.scrollY / Math.max(1, heroBox ? heroBox.offsetHeight : window.innerHeight), 0, 1); if (!running) frame(); }, { passive: true });
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => setRun(true));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; setRun(true); }).observe(glCanvas);
+    glCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; running = false; glCanvas.style.display = 'none'; });
+    resize();
+    startCanvas = () => setRun(true);
+    return true;
+  };
+
+  const init2D = () => {
+    if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext('2d'); let w = 0, h = 0, t = 0, running = false, visible = true, mx = 0.62, tmx = 0.62;
     const small = () => w < 700;
     const waves = Array.from({ length: 7 }, (_, i) => ({ amp: 16 + i * 6, len: 0.0032 + i * 0.00055, sp: 0.32 + i * 0.07, y: 0.6 + i * 0.045, a: 0.5 - i * 0.055, ph: i * 1.7 }));
@@ -1337,14 +1993,19 @@ html:not(.js) .lw{color:var(--ink)}
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; setRun(true); }).observe(canvas);
     resize();
     startCanvas = () => setRun(true);
-  }
+  };
+
+  let glOn = false;
+  try { glOn = initGL(); } catch (e) { glOn = false; }
+  if (glOn) { if (canvas) canvas.remove(); root.classList.add('has-gl'); }
+  else { if (glCanvas) glCanvas.remove(); init2D(); }
 
   /* ---------- preloader ---------- */
   const pre = $('#preloader');
   const ready = () => { root.classList.add('is-ready'); startCanvas(); startTyping(); };
   if (!pre || reduce) { if (pre) pre.remove(); ready(); }
   else {
-    const num = $('#preNum'), bar = $('#preBar'), t0 = performance.now(), dur = 1150;
+    const num = $('#preNum'), bar = $('#preBar'), t0 = performance.now(), dur = 850;
     const tick = now => {
       const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
       num.textContent = String(Math.round(e * 100)).padStart(3, '0'); bar.style.transform = 'scaleX(' + e + ')';
@@ -1384,7 +2045,11 @@ html:not(.js) .lw{color:var(--ink)}
     }, { passive: true });
     const follow = () => { rx = lerp(rx, x, 0.17); ry = lerp(ry, y, 0.17); ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px)'; requestAnimationFrame(follow); };
     requestAnimationFrame(follow);
-    document.addEventListener('pointerover', e => { ring.classList.toggle('is-hover', !!(e.target.closest && e.target.closest('a,button,.portrait'))); });
+    document.addEventListener('pointerover', e => {
+      const t = e.target, tip = t.closest ? t.closest('[data-cursor]') : null;
+      ring.classList.toggle('is-hover', !tip && !!(t.closest && t.closest('a,button,.portrait')));
+      ring.classList.toggle('has-label', !!tip); ring.dataset.label = tip ? tip.dataset.cursor : '';
+    });
     window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
     window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
     document.addEventListener('mouseleave', () => { shown = false; root.classList.remove('has-cursor'); });
@@ -1393,7 +2058,8 @@ html:not(.js) .lw{color:var(--ink)}
   /* ---------- scroll-driven effects ---------- */
   const progress = $('#progress'), nav = $('#nav'), totop = $('#totop'), totopP = $('#totopP'), tl = $('#tl'), tlFill = tl ? $('.tl__fill', tl) : null;
   const xps = tl ? $$('.xp', tl) : [], par = reduce ? [] : $$('[data-parallax]').map(el => ({ el, box: el.parentElement, k: +el.dataset.parallax || 0.1, last: '' }));
-  let ticking = false, lastP = -1, lastFill = '', lastLit = -1;
+  let ticking = false, lastP = -1, lastFill = '', lastLit = -1, lastHs = '';
+  const heroFx = reduce ? null : $('.hero'), heroGrid = $('.hero__grid');
   const onScroll = () => {
     ticking = false;
     /* measure first ... */
@@ -1402,9 +2068,11 @@ html:not(.js) .lw{color:var(--ink)}
     const xpTops = tlR && tlR.bottom > -vh && tlR.top < vh * 2 ? xps.map(x => x.getBoundingClientRect().top) : null;
     const parR = par.map(o => o.box.getBoundingClientRect());
     const litR = !reduce && litWords.length ? lit.getBoundingClientRect() : null;
+    const heroH = heroFx ? heroFx.offsetHeight : 0;
     /* ... then write, and only what changed */
     if (p !== lastP) { lastP = p; progress.style.transform = 'scaleX(' + p.toFixed(4) + ')'; totopP.style.strokeDashoffset = (157 * (1 - p)).toFixed(1); }
     nav.classList.toggle('is-scrolled', y > 30);
+    if (heroFx && heroGrid && heroH) { const hs = clamp(y / heroH, 0, 1), key = hs.toFixed(3); if (key !== lastHs) { lastHs = key; heroGrid.style.transform = 'translate3d(0,' + (-64 * hs).toFixed(1) + 'px,0)'; heroGrid.style.opacity = Math.max(0, 1 - hs * 1.15).toFixed(3); } }
     totop.classList.toggle('is-on', y > vh * 0.8);
     if (tlR) {
       const f = clamp((vh * 0.62 - tlR.top) / tlR.height, 0, 1).toFixed(4);
@@ -1435,7 +2103,7 @@ html:not(.js) .lw{color:var(--ink)}
       links.forEach(a => a.classList.remove('is-active'));
       const a = map.get(e.target.id); if (a) a.classList.add('is-active');
     }), { rootMargin: '-42% 0px -52% 0px' });
-    ['top', 'impact', 'about', 'experience', 'work', 'patents', 'skills', 'education', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) nio.observe(s); });
+    ['top', 'impact', 'edge', 'lab', 'work', 'experience', 'patents', 'skills', 'education', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) nio.observe(s); });
   }
 
   /* ---------- mobile menu ---------- */
@@ -1473,10 +2141,445 @@ html:not(.js) .lw{color:var(--ink)}
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(() => say('Email address copied'), fallback); else fallback();
   });
 
+  /* ---------- impact cards flip to show how each number was measured ---------- */
+  $$('.flip').forEach(card => {
+    const front = $('.flip__front', card), back = $('.flip__back', card);
+    const set = on => { card.classList.toggle('is-flipped', on); front.inert = on; back.inert = !on; };
+    set(false);
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const on = !card.classList.contains('is-flipped'); set(on);
+      if (e.target.closest('.flip__btn')) { const b = $('.flip__btn', on ? back : front); if (b) b.focus({ preventScroll: true }); }
+    });
+  });
+
+  /* ---------- marquees speed up with the scroll, then settle ---------- */
+  if (!reduce) {
+    const anims = []; $$('.mq__track').forEach(t => { if (t.getAnimations) t.getAnimations().forEach(a => anims.push(a)); });
+    if (anims.length) {
+      let lastY = window.scrollY, rate = 1, target = 1, busy = false;
+      const ease = () => {
+        target = lerp(target, 1, 0.06); rate = lerp(rate, target, 0.18);
+        const done = Math.abs(rate - 1) < 0.02 && Math.abs(target - 1) < 0.02;
+        anims.forEach(a => { try { a.playbackRate = done ? 1 : rate; } catch (e) {} });
+        if (done) { busy = false; rate = 1; target = 1; } else requestAnimationFrame(ease);
+      };
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY, v = Math.abs(y - lastY); lastY = y;
+        target = Math.min(7, Math.max(target, 1 + v / 14));
+        if (!busy) { busy = true; requestAnimationFrame(ease); }
+      }, { passive: true });
+    }
+  }
+
+  /* ---------- a small burst of sparks, used when the email address is copied ---------- */
+  const burst = (x, y) => {
+    if (reduce || !document.body.animate) return;
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('i'), ang = Math.random() * 6.283, d = 46 + Math.random() * 84;
+      s.className = 'spark'; s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.appendChild(s);
+      const an = s.animate([
+        { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + (Math.cos(ang) * d - 3.5).toFixed(1) + 'px,' + (Math.sin(ang) * d - 3.5).toFixed(1) + 'px) scale(0) rotate(200deg)', opacity: 0 }
+      ], { duration: 620 + Math.random() * 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      an.onfinish = () => s.remove();
+    }
+  };
+  const copyBtn2 = $('#copyMail');
+  if (copyBtn2) copyBtn2.addEventListener('click', () => { const r = copyBtn2.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); });
+
+  /* ---------- the 30-second version ---------- */
+  const dlg = $('#tldr'), dlgOpeners = $$('[data-tldr]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    dlgOpeners.forEach(b => b.addEventListener('click', () => { if (root.classList.contains('menu-open')) setMenu(false); if (!dlg.open) { dlg.showModal(); document.body.style.overflow = 'hidden'; } }));
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    $$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
+    $$('a[href^="#"]', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+  } else dlgOpeners.forEach(b => { b.hidden = true; });
+
+  /* =====================================================================
+     PLAYGROUND: three cut-down pieces of real projects, running in the page
+     ===================================================================== */
+  const lab = $('#lab');
+  if (lab) {
+    const tabs = $$('.lab__tab', lab), pans = $$('.lab__pan', lab), started = {}, redraw = {};
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fillRange = el => { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + '%'); };
+
+    /* ---- 01: name resolver ---- */
+    const initResolver = () => {
+      const ROSTER = ['Nóra Doyle', 'Seán Donnelly', 'Padraig MacCarthy', 'Michael O’Leary', 'Liam Kelly', 'Liam Murphy', 'John Walsh', 'Jon Walshe', 'Mary O’Brien', 'Aoife Byrne'];
+      const input = $('#labName'), go = $('#labGo'), rungs = $$('#labLadder li'), out = $('#labOut'), rosterEl = $('#labRoster');
+      const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const lev = (a, b) => {
+        let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+        for (let i = 1; i <= a.length; i++) {
+          const cur = [i];
+          for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = cur;
+        }
+        return prev[b.length];
+      };
+      const sim = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+      const SX = { b: 1, f: 1, p: 1, v: 1, c: 2, g: 2, j: 2, k: 2, q: 2, s: 2, x: 2, z: 2, d: 3, t: 3, l: 4, m: 5, n: 5, r: 6 };
+      const soundex = w => {
+        if (!w) return '';
+        let o = w[0].toUpperCase(), prev = SX[w[0]] || 0;
+        for (let i = 1; i < w.length && o.length < 4; i++) { const c = w[i], k = SX[c] || 0; if (k && k !== prev) o += k; if (c !== 'h' && c !== 'w') prev = k; }
+        return (o + '000').slice(0, 4);
+      };
+      const pct = v => Math.round(v * 100) + '%';
+      const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+      const rosterLis = $$('li', rosterEl), ROSTER_NOW = rosterLis.map(l => l.textContent);   // the roster is the list on the page
+      const R = (ROSTER_NOW.length ? ROSTER_NOW : ROSTER).map(n => { const f = fold(n), t = f.split(' '); return { n, f, flat: f.replace(/ /g, ''), given: t[0], sur: t[t.length - 1] }; });
+
+      const resolve = raw => {
+        const q = fold(raw), tr = {};
+        if (!q) return null;
+        const flat = q.replace(/ /g, ''), qt = q.split(' ');
+        const ex = R.filter(r => r.f === q || r.flat === flat);
+        if (ex.length === 1) return { rung: 1, name: ex[0].n, why: 'Same spelling once case, accents and spacing are ignored.', tr };
+        tr[1] = 'no exact spelling on the roster';
+        let close = null;
+        if (qt.length > 1) {
+          const sc = R.map(r => ({ n: r.n, s: sim(q, r.f) })).sort((a, b) => b.s - a.s);
+          if (sc[0].s >= 0.72 && sc[0].s - sc[1].s >= 0.08) return { rung: 2, name: sc[0].n, why: 'The spelling is ' + pct(sc[0].s) + ' similar and well clear of the next candidate (' + pct(sc[1].s) + ').', tr };
+          if (sc[0].s >= 0.72) { tr[2] = 'too close: ' + pct(sc[0].s) + ' and ' + pct(sc[1].s); close = [sc[0].n, sc[1].n]; }
+          else tr[2] = 'closest is only ' + pct(sc[0].s) + ' similar';
+          const g = soundex(qt[0]), s = soundex(qt[qt.length - 1]);
+          const ph = R.filter(r => soundex(r.given) === g && soundex(r.sur) === s);
+          if (ph.length === 1) return { rung: 3, name: ph[0].n, why: 'It sounds the same: both names encode to ' + g + ' ' + s + '.', tr };
+          if (ph.length > 1) { tr[3] = ph.length + ' residents sound the same'; close = ph.map(r => r.n); }
+          else tr[3] = 'no resident sounds like this';
+          tr[4] = 'only for a single spoken name';
+        } else {
+          tr[2] = 'one word is not a full name';
+          tr[3] = 'needs given name and surname';
+          const g = soundex(q), own = R.filter(r => r.given === q || soundex(r.given) === g);
+          if (own.length === 1) return { rung: 4, name: own[0].n, why: 'Only one resident on the roster has this given name.', tr };
+          if (own.length > 1) { tr[4] = own.length + ' residents share this name'; close = own.map(r => r.n); }
+          else tr[4] = 'nobody has this given name';
+        }
+        return { rung: 5, name: null, close, tr };
+      };
+
+      let timer = 0;
+      const ladderEl = $('#labLadder');
+      const run = byUser => {
+        clearTimeout(timer);
+        const res = resolve(input.value);
+        if (byUser === true && res) { const r = out.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 70) ladderEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+        rungs.forEach(li => { li.className = ''; $('em', li).textContent = ''; });
+        rosterLis.forEach(li => { li.className = ''; });
+        if (!res) { out.className = 'rzp__out'; out.innerHTML = '<span class="rzp__hint">Type a name, or pick one of the examples.</span>'; return; }
+        out.className = 'rzp__out'; out.innerHTML = '<span class="rzp__hint">checking the roster…</span>';
+        let i = 0;
+        const step = () => {
+          const li = rungs[i], n = i + 1;
+          if (n < res.rung) { li.className = 'is-pass'; $('em', li).textContent = res.tr[n] || ''; i++; timer = setTimeout(step, reduce ? 0 : 240); return; }
+          li.className = res.name ? 'is-hit' : 'is-refuse';
+          out.className = 'rzp__out ' + (res.name ? 'is-hit' : 'is-refuse');
+          out.innerHTML = '<span class="rzp__tag"></span><strong></strong><p></p>';
+          if (res.name) {
+            $('.rzp__tag', out).textContent = 'Match on rung ' + res.rung;
+            $('strong', out).textContent = res.name; $('p', out).textContent = res.why;
+            rosterLis.forEach(l => l.classList.toggle('is-hit', l.textContent === res.name));
+            if (!reduce) scramble($('strong', out), res.name, 520);
+          } else {
+            $('.rzp__tag', out).textContent = 'No guess';
+            $('strong', out).textContent = '[NAME_1]';
+            $('p', out).textContent = (res.close ? list(res.close) + (res.close.length > 2 ? ' all fit' : ' both fit') + ', and picking one would be a guess.' : 'Nobody on the roster fits.') + ' The note keeps a placeholder and goes to a person to check.';
+            if (res.close) rosterLis.forEach(l => l.classList.toggle('is-close', res.close.indexOf(l.textContent) > -1));
+          }
+        };
+        step();
+      };
+      let deb = 0;
+      go.addEventListener('click', () => run(true));
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); run(true); } });
+      input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(run, 420); });
+      $$('#labPresets .lab__chip').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; run(true); }));
+      out.innerHTML = '<span class="rzp__hint">Press Resolve, or pick one of the examples.</span>';
+      /* the first example runs by itself once the playground has stayed in view for a moment */
+      if ('IntersectionObserver' in window) {
+        let dwell = 0;
+        const dio = new IntersectionObserver(es => {
+          clearTimeout(dwell);
+          if (es[0].isIntersecting) dwell = setTimeout(() => { dio.disconnect(); if (!$('.rzp__tag', out)) run(); }, 650);
+        }, { threshold: 0.3 });
+        dio.observe(out.closest('.lab__pan'));
+      } else run();
+    };
+
+    /* ---- 02: a small subset of the Cadence language ---- */
+    const initCadence = () => {
+      const src = $('#cdSrc'), tokEl = $('#cdTokens'), statusEl = $('#cdStatus'), roll = $('#cdRoll'), playBtn = $('#cdPlay'), ctx = roll.getContext('2d');
+      const PRESETS = {
+        hello: '// The smallest Cadence program that makes a sound.\ntempo 96 ;\ninstrument piano = "grand piano" ;\n\nvoice tune on piano = [ C4 E4 G4 C5/2 ] ;\n\nplay tune ;',
+        riff: '// Chords, a repeat and a transposition.\ntempo 120 ;\nduration 8 ;\ninstrument piano = "grand piano" ;\n\nvoice lead on piano = repeat 2 of [ D4 F4 A4 <D4 F4 A4>/4 A4 G4 F4/4 ]\n                      transpose 5 of [ D4 F4 A4 <D4 F4 A4>/4 ] ;\n\nplay lead ;',
+        canon: "// Two voices at the same time: '|' means together.\ntempo 108 ;\nduration 8 ;\ninstrument piano = \"grand piano\" ;\ninstrument bass  = \"electric bass\" ;\n\nvoice lead on piano = repeat 2 of [ G4 B4 D5 B4 C5 A4 G4/4 ] ;\nvoice low  on bass  = repeat 2 of [ G2/4 D3/4 C3/4 G2/4 ] ;\n\nplay lead | low ;",
+        broken: '// H is not a note name, so this does not compile.\ntempo 120 ;\n\nvoice tune on piano = [ C4 E4 H4 C5/2 ] ;\n\nplay tune ;'
+      };
+      const KW = new Set(['tempo', 'duration', 'velocity', 'key', 'instrument', 'voice', 'on', 'play', 'repeat', 'transpose', 'of', 'phrase', 'major', 'minor']);
+      const RULES = [['ws', /\s+/y], ['comment', /\/\/[^\n]*/y], ['string', /"[^"\n]*"/y], ['note', /[A-G](?:#|b)?[0-8](?:\/[0-9]+)?(?![A-Za-z0-9_])/y], ['rest', /(?:r|~)(?:\/[0-9]+)?(?![A-Za-z0-9_])/y], ['degree', /\^[1-7][',]*(?:\/[0-9]+)?/y], ['num', /-?[0-9]+/y], ['id', /[A-Za-z_][A-Za-z0-9_]*/y], ['punct', /[;=\[\]<>|\/(),]/y]];
+      const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+      const lex = text => {
+        const toks = []; let i = 0, line = 1;
+        while (i < text.length) {
+          let hit = false;
+          for (const [type, re] of RULES) {
+            re.lastIndex = i; const m = re.exec(text);
+            if (m) { const v = m[0]; if (type !== 'ws' && type !== 'comment') toks.push({ type: type === 'id' && KW.has(v) ? 'kw' : type, v, line }); line += (v.match(/\n/g) || []).length; i += v.length; hit = true; break; }
+          }
+          if (!hit) throw { line, msg: "'" + text[i] + "' is not part of the language" };
+        }
+        return toks;
+      };
+      const compile = toks => {
+        let p = 0, tempo = 120, den = 4, vel = 90, played = null; const voices = {};
+        const line = () => (toks[Math.min(p, toks.length - 1)] || { line: 1 }).line;
+        const fail = msg => { throw { line: line(), msg }; };
+        const eat = v => { const t = toks[p]; if (!t || t.v !== v) fail("expected '" + v + "'" + (t ? " but found '" + t.v + "'" : ' but the program ended')); p++; };
+        const num = what => { const t = toks[p]; if (!t || t.type !== 'num') fail('expected ' + what); p++; return +t.v; };
+        const beats = suf => { const d = suf ? +suf : den; if (!d || d > 64) fail('a note length must be between 1 and 64'); return 4 / d; };
+        const midiOf = s => { const m = /^([A-G])(#|b)?([0-8])/.exec(s); return 12 * (+m[3] + 1) + SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); };
+        const elem = () => {
+          const t = toks[p]; if (!t) fail('expected a note, a rest or a [ group ]');
+          if (t.v === 'repeat') { p++; const n = num('a repeat count'); if (n < 1 || n > 16) fail('this page allows repeat counts from 1 to 16'); eat('of'); const body = elem(); let o = []; for (let i = 0; i < n; i++) o = o.concat(body); return o; }
+          if (t.v === 'transpose') { p++; const n = num('a number of semitones'); if (n < -36 || n > 36) fail('transpose by at most 36 semitones'); eat('of'); return elem().map(e => ({ d: e.d, midi: e.midi.map(m => m + n), ti: e.ti })); }
+          if (t.v === '[') { p++; let o = []; while (toks[p] && toks[p].v !== ']') { if (toks[p].v === ';') fail('this group is missing its closing ]'); o = o.concat(elem()); } eat(']'); return o; }
+          if (t.v === '<') {
+            p++; const ms = [], ix = [];
+            while (toks[p] && toks[p].type === 'note') { if (toks[p].v.indexOf('/') > -1) fail('give a chord one length after the >, as in <D4 F4 A4>/4'); ms.push(midiOf(toks[p].v)); ix.push(p); p++; }
+            if (!ms.length) fail('a chord needs at least one note'); eat('>');
+            let suf = ''; if (toks[p] && toks[p].v === '/') { p++; suf = String(num('a chord length such as 4')); }
+            return [{ d: beats(suf), midi: ms, ti: ix }];
+          }
+          if (t.type === 'note') { p++; return [{ d: beats(t.v.split('/')[1]), midi: [midiOf(t.v)], ti: [p - 1] }]; }
+          if (t.type === 'rest') { p++; return [{ d: beats(t.v.split('/')[1]), midi: [], ti: [] }]; }
+          if (t.type === 'degree') fail('scale degrees such as ' + t.v + ' need the full compiler; this page runs a small subset');
+          if (t.type === 'id') fail(voices[t.v] ? 'voices are combined in the play line, not inside another voice' : "'" + t.v + "' is not a note. Notes look like D4 or F#3/8");
+          fail("'" + t.v + "' cannot start a note or a group");
+        };
+        const name = what => { const t = toks[p]; if (!t || t.type !== 'id') fail('expected ' + what); p++; return t.v; };
+        while (p < toks.length) {
+          const t = toks[p];
+          if (played) fail('play must be the last line');
+          if (t.v === 'tempo') { p++; tempo = num('a tempo in beats per minute'); if (tempo < 30 || tempo > 300) fail('tempo must be between 30 and 300'); eat(';'); }
+          else if (t.v === 'duration') { p++; den = num('a note length such as 8'); if ([1, 2, 4, 8, 16, 32].indexOf(den) < 0) fail('duration must be 1, 2, 4, 8, 16 or 32'); eat(';'); }
+          else if (t.v === 'velocity') { p++; vel = clamp(num('a velocity from 1 to 127'), 1, 127); eat(';'); }
+          else if (t.v === 'key') { p++; while (toks[p] && toks[p].v !== ';') p++; eat(';'); }
+          else if (t.v === 'instrument') { p++; name('an instrument name'); eat('='); if (!toks[p] || toks[p].type !== 'string') fail('expected the instrument in quotes, such as "grand piano"'); p++; eat(';'); }
+          else if (t.v === 'phrase') fail('phrases need the full compiler; this page runs a small subset');
+          else if (t.v === 'voice') {
+            p++; const id = name('a name for the voice');
+            if (toks[p] && toks[p].v === 'on') { p++; name('an instrument name after on'); }
+            eat('='); let ev = [];
+            while (toks[p] && toks[p].v !== ';') ev = ev.concat(elem());
+            eat(';'); if (!ev.length) fail("voice '" + id + "' is empty");
+            voices[id] = ev;
+          }
+          else if (t.v === 'play') {
+            p++; played = [];
+            for (;;) { const id = name('a voice name after play'); if (!voices[id]) { p--; fail("'" + id + "' is not a voice"); } played.push(id); if (toks[p] && toks[p].v === '|') { p++; continue; } break; }
+            eat(';');
+          }
+          else fail("'" + t.v + "' cannot start a statement");
+        }
+        if (!played) { p = toks.length; fail('nothing is played yet. End with a line such as  play tune ;'); }
+        const notes = []; let total = 0;
+        played.forEach((nm, vi) => { let t = 0; voices[nm].forEach(e => { e.midi.forEach((m, k) => notes.push({ t, d: e.d, m: clamp(m, 12, 120), v: vi, ti: e.ti[k] })); t += e.d; }); total = Math.max(total, t); });
+        const spb = 60 / tempo;
+        if (notes.length > 600) fail('this page plays at most 600 notes');
+        if (total * spb > 45) fail('this page plays at most 45 seconds');
+        return { notes, total, spb, vel, tempo, voices: played.length };
+      };
+
+      let prog = null, playing = false, ac = null, master = null, live = [], t0 = 0, raf = 0, litNow = [];
+      const light = ids => {
+        const kids = tokEl.children;
+        litNow.forEach(i => { if (ids.indexOf(i) < 0 && kids[i]) kids[i].classList.remove('is-on'); });
+        ids.forEach(i => { if (i < 70 && kids[i]) kids[i].classList.add('is-on'); });
+        litNow = ids;
+      };
+      const draw = head => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = roll.clientWidth, h = roll.clientHeight; if (!w || !h) return;
+        if (roll.width !== Math.round(w * dpr) || roll.height !== Math.round(h * dpr)) { roll.width = Math.round(w * dpr); roll.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+        if (!prog || !prog.notes.length) { light([]); ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.font = '500 12px "JetBrains Mono", monospace'; ctx.fillText(prog ? 'only rests: nothing to draw' : 'fix the program to see the notes', 16, h / 2 + 4); return; }
+        let lo = 200, hi = 0; prog.notes.forEach(n => { if (n.m < lo) lo = n.m; if (n.m > hi) hi = n.m; });
+        lo -= 2; hi += 2; const rows = Math.max(14, hi - lo + 1), rh = (h - 12) / rows, bw = (w - 16) / prog.total, x0 = 8;
+        const sounding = [];
+        ctx.lineWidth = 1;
+        for (let b = 0; b <= prog.total + 0.001; b++) { const x = Math.round(x0 + b * bw) + 0.5; ctx.strokeStyle = b % 4 === 0 ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.045)'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        prog.notes.forEach(n => {
+          const x = x0 + n.t * bw, y = h - 6 - (n.m - lo + 1) * rh, on = head >= 0 && head >= n.t && head < n.t + n.d, past = head >= 0 && head >= n.t + n.d;
+          if (on && n.ti !== undefined && sounding.indexOf(n.ti) < 0) sounding.push(n.ti);
+          ctx.globalAlpha = on ? 1 : past ? 0.4 : 0.92; ctx.fillStyle = on ? '#fff3df' : (n.v % 2 ? '#ffb454' : '#ff7a1a');
+          const rw = Math.max(3, n.d * bw - 2), hh = Math.max(3, rh - 1.5), rr = Math.min(4, hh / 2);
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x + 1, y, rw, hh, rr); else ctx.rect(x + 1, y, rw, hh); ctx.fill();
+          if (on) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - 2, y - 3, rw + 6, hh + 6, rr + 3); else ctx.rect(x - 2, y - 3, rw + 6, hh + 6); ctx.fill(); }
+        });
+        ctx.globalAlpha = 1;
+        if (head >= 0) { ctx.fillStyle = '#ffc06a'; ctx.fillRect(x0 + head * bw, 0, 2, h); }
+        light(sounding);
+      };
+      const stop = () => {
+        playing = false; cancelAnimationFrame(raf);
+        live.forEach(o => { try { o.stop(); } catch (e) {} }); live = [];
+        playBtn.classList.remove('is-playing'); $('span', playBtn).textContent = 'Play'; draw(-1);
+      };
+      const play = () => {
+        if (playing) { stop(); return; }
+        if (!prog || !prog.notes.length) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { statusEl.className = 'cdp__status is-err'; statusEl.textContent = 'This browser has no Web Audio, so there is no sound. The piano roll still works.'; return; }
+        if (!ac) {
+          ac = new AC(); master = ac.createGain(); master.gain.value = 0.9;
+          const lp = ac.createBiquadFilter(), comp = ac.createDynamicsCompressor(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+          master.connect(lp); lp.connect(comp); comp.connect(ac.destination);
+        }
+        if (ac.resume) ac.resume();
+        const rr = roll.getBoundingClientRect(); if (rr.bottom > window.innerHeight || rr.top < 70) roll.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        t0 = ac.currentTime + 0.09; playing = true; playBtn.classList.add('is-playing'); $('span', playBtn).textContent = 'Stop';
+        const peak = 0.17 * (prog.vel / 100), P = prog;
+        P.notes.forEach(n => {
+          const f = 440 * Math.pow(2, (n.m - 69) / 12), at = t0 + n.t * P.spb, len = Math.max(0.24, n.d * P.spb * 1.3), g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + len); g.connect(master);
+          [['triangle', 1, 1], ['sine', 2, 0.26]].forEach(v => { const o = ac.createOscillator(), og = ac.createGain(); o.type = v[0]; o.frequency.value = f * v[1]; og.gain.value = v[2]; o.connect(og); og.connect(g); o.start(at); o.stop(at + len + 0.05); live.push(o); });
+        });
+        const end = t0 + P.total * P.spb;
+        const tick = () => { if (!playing) return; const now = ac.currentTime; if (now >= end + 0.2) { stop(); return; } draw(Math.max(0, (now - t0) / P.spb)); raf = requestAnimationFrame(tick); };
+        raf = requestAnimationFrame(tick);
+      };
+      const build = () => {
+        if (playing) stop();
+        let toks = null;
+        try {
+          toks = lex(src.value); prog = compile(toks);
+          statusEl.className = 'cdp__status is-ok';
+          statusEl.textContent = '✓ Compiled: ' + toks.length + ' tokens, ' + prog.notes.length + ' notes, ' + prog.voices + (prog.voices === 1 ? ' voice, ' : ' voices, ') + (prog.total * prog.spb).toFixed(1) + ' s at ' + prog.tempo + ' beats per minute.';
+        } catch (e) {
+          if (!e || !e.msg) throw e;
+          prog = null; statusEl.className = 'cdp__status is-err'; statusEl.textContent = '✗ Line ' + e.line + ': ' + e.msg + '.';
+        }
+        playBtn.disabled = !prog || !prog.notes.length; playBtn.style.opacity = playBtn.disabled ? 0.45 : '';
+        litNow = [];
+        tokEl.innerHTML = toks ? toks.slice(0, 70).map(t => '<span class="tk tk--' + t.type + '">' + esc(t.v) + '</span>').join('') + (toks.length > 70 ? '<span class="tk tk--more">+' + (toks.length - 70) + ' more</span>' : '') : '<span class="tk tk--more">the scanner stopped on that character</span>';
+        draw(-1);
+      };
+      let deb = 0;
+      src.value = PRESETS.hello;
+      src.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(build, 160); });
+      playBtn.addEventListener('click', play);
+      $$('[data-preset]', lab).forEach(b => b.addEventListener('click', () => { src.value = PRESETS[b.dataset.preset]; build(); }));
+      redraw.cd = () => draw(-1);
+      build();
+    };
+
+    /* ---- 03: SWARA loss simulator (the simplified model from the project's own write-up) ---- */
+    const initSwara = () => {
+      const K = 8, SILENCE_T = 46, RHO = 0.25, N = 240;
+      const rng = a => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const makePI = (n, seed) => {
+        const rnd = rng(seed), pi = [];
+        while (pi.length < n) {
+          const sil = 7 + Math.floor(rnd() * 14);
+          for (let i = 0; i < sil && pi.length < n; i++) pi.push(6 + Math.floor(rnd() * 18));
+          const len = 13 + Math.floor(rnd() * 30);
+          for (let j = 0; j < len && pi.length < n; j++) {
+            let v;
+            if (j < 2) v = 205 + rnd() * 50;
+            else if (j > len - 4) v = 55 + rnd() * 55;
+            else { const t = Math.sin(j * 0.55) * 0.5 + 0.5; v = rnd() < 0.25 ? 60 + rnd() * 60 : 120 + t * 110; }
+            pi.push(Math.max(4, Math.min(255, Math.round(v))));
+          }
+        }
+        return pi.slice(0, n);
+      };
+      const channel = (n, lossPct, burstLen, seed) => {
+        const rnd = rng(seed), L = clamp(lossPct / 100, 0, 0.6), out = [];
+        if (L === 0) { for (let z = 0; z < n; z++) out.push(false); return out; }
+        const r = 1 / Math.max(1, burstLen), p = (r * L) / (1 - L); let bad = false;
+        for (let i = 0; i < n; i++) { if (bad) { out.push(true); if (rnd() < r) bad = false; } else { out.push(false); if (rnd() < p) bad = true; } }
+        return out;
+      };
+      const groups = pi => { const g = []; for (let i = 0; i < pi.length; i += K) g.push(pi.slice(i, i + K)); return g; };
+      const score = fr => { let sum = 0, peak = 0; fr.forEach(v => { sum += v; if (v > peak) peak = v; }); return 0.55 * (sum / fr.length) + 0.45 * peak; };
+      const allocPI = g => g.map(fr => { const sc = score(fr); if (sc < SILENCE_T) return 0; const imp = Math.min(1, (sc - SILENCE_T) / (235 - SILENCE_T)); return Math.max(1, Math.min(6, Math.round(K * RHO * (0.35 + 1.65 * imp)))); });
+      const allocEven = (g, total) => { const per = Math.floor(total / g.length); let rem = total - per * g.length; return g.map(() => { let v = per; if (rem > 0) { v += 1; rem--; } return Math.min(K, v); }); };
+      const run = (pi, lost, alloc, anchors) => {
+        const g = groups(pi), unrec = pi.map(() => false), failed = [];
+        g.forEach((fr, gi) => { const base = gi * K; let lc = 0; fr.forEach((_, i) => { if (lost[base + i]) lc++; }); const ok = lc <= alloc[gi]; failed.push(!ok); if (!ok) fr.forEach((_, i) => { if (lost[base + i]) unrec[base + i] = true; }); });
+        if (anchors) g.forEach((fr, gi) => { if (alloc[gi] < 2) return; let best = 0; for (let i = 1; i < fr.length; i++) if (fr[i] > fr[best]) best = i; const nb = gi + 1 < g.length ? gi + 1 : gi - 1; if (nb >= 0 && !failed[nb]) unrec[gi * K + best] = false; });
+        let tot = 0, dmg = 0, fl = 0; pi.forEach((v, i) => { tot += v; if (unrec[i]) { dmg += v; fl++; } });
+        return { unrec, fl: fl / pi.length * 100, dm: dmg / tot * 100, oh: alloc.reduce((a, b) => a + b, 0) / (K * g.length) * 100 };
+      };
+
+      const PI = makePI(N, 7), G = groups(PI), aSw = allocPI(G), spent = aSw.reduce((a, b) => a + b, 0), aUni = allocEven(G, spent), aNone = G.map(() => 0);
+      const loss = $('#swLoss'), burstEl = $('#swBurst'), lossV = $('#swLossV'), burstV = $('#swBurstV'), verdict = $('#swVerdict'), seedEl = $('#swSeed');
+      const arms = {}; $$('#swArms .arm').forEach(a => { arms[a.dataset.arm] = { el: a, cv: $('canvas', a), oh: $('.oh', a), fl: $('.fl', a), dm: $('.dm', a) }; });
+      let seed = 12, lastRes = null;
+      const paint = (cv, unrec) => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+        const bw = w / N;
+        for (let i = 0; i < N; i++) {
+          const v = PI[i], bh = Math.max(2, (v / 255) * (h - 6)), x = i * bw, y = h / 2 - bh / 2, ww = Math.max(1, bw - 0.7);
+          if (unrec[i]) { c.strokeStyle = 'rgba(246,241,233,.5)'; c.lineWidth = 1; c.strokeRect(x + 0.5, y + 0.5, Math.max(0.5, ww - 1), Math.max(1, bh - 1)); }
+          else { c.fillStyle = v > 150 ? '#ffc06a' : v > 60 ? '#ff7a1a' : '#6b3410'; c.fillRect(x, y, ww, bh); }
+        }
+      };
+      const show = (id, res, best) => { const a = arms[id]; a.oh.textContent = res.oh.toFixed(0) + '%'; a.fl.textContent = res.fl.toFixed(1) + '%'; a.dm.textContent = res.dm.toFixed(1) + '%'; a.el.classList.toggle('is-best', best); paint(a.cv, res.unrec); };
+      const compute = () => {
+        const L = +loss.value, B = +burstEl.value, s = 1000 + seed * 37;
+        lossV.textContent = L; burstV.textContent = B; fillRange(loss); fillRange(burstEl); seedEl.textContent = 'channel #' + s;
+        const lost = channel(N, L, B, s), rN = run(PI, lost, aNone, false), rU = run(PI, lost, aUni, false), rS = run(PI, lost, aSw, true);
+        const win = rS.dm < rU.dm - 0.15 ? 'swara' : rU.dm < rS.dm - 0.15 ? 'uni' : null;
+        lastRes = { none: rN, uni: rU, swara: rS, win };
+        show('none', rN, false); show('uni', rU, win === 'uni'); show('swara', rS, win === 'swara');
+        let msg;
+        if (L === 0) msg = 'A clean channel. Nothing is lost, so nothing needs repairing and all three are identical.';
+        else if (rS.dm > 30) msg = 'With this much loss in bursts this long, whole groups fail together and no placement of parity saves the call. The interesting range is 5 to 20% loss.';
+        else if (win === 'swara') msg = 'Same parity, better placed: <b>' + rS.dm.toFixed(1) + '%</b> of what a listener would notice is lost, against <b>' + rU.dm.toFixed(1) + '%</b> when the parity is spread evenly.' + (rU.dm - rS.dm < 1 ? ' That is a narrow margin on one channel. Press “New channel” to see how much it moves.' : '');
+        else if (win === 'uni') msg = 'On this channel, spreading the parity evenly did better. It happens at low loss or with short bursts, where there is little to reallocate. Try more loss or a longer burst.';
+        else msg = 'Too close to call on this channel. Raise the loss or the burst length: the gap opens where there is something to repair.';
+        verdict.innerHTML = msg;
+      };
+      [loss, burstEl].forEach(el => el.addEventListener('input', compute));
+      $('#swShuffle').addEventListener('click', () => { seed = seed % 60 + 1; compute(); });
+      redraw.sw = () => { if (lastRes) { paint(arms.none.cv, lastRes.none.unrec); paint(arms.uni.cv, lastRes.uni.unrec); paint(arms.swara.cv, lastRes.swara.unrec); } };
+      compute();
+    };
+
+    const starters = { rz: initResolver, cd: initCadence, sw: initSwara };
+    const show = (i, focus) => {
+      tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      pans.forEach((p, k) => { const on = k === i; p.hidden = !on; p.classList.toggle('is-on', on); });
+      const key = tabs[i].dataset.demo;
+      if (!started[key]) { started[key] = true; starters[key](); } else if (redraw[key]) redraw[key]();
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show((i + 1) % tabs.length, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+      });
+    });
+    let labT = 0;
+    window.addEventListener('resize', () => { clearTimeout(labT); labT = setTimeout(() => { Object.keys(redraw).forEach(k => { if (started[k]) redraw[k](); }); }, 180); }, { passive: true });
+    /* the first demo starts when the playground is close to the screen */
+    const boot = () => { if (!started.rz) { started.rz = true; initResolver(); } };
+    if ('IntersectionObserver' in window) { const lio = new IntersectionObserver(es => { if (es[0].isIntersecting) { lio.disconnect(); boot(); } }, { rootMargin: '300px 0px' }); lio.observe(lab); } else boot();
+  }
+
   /* ---------- pause looping animations while their block is off screen ---------- */
   if ('IntersectionObserver' in window) {
     const aio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '160px 0px' });
-    $$('.hero, .mq, .focus, .pj__cover, .pat, .avatar, .big-mq').forEach(el => aio.observe(el));
+    $$('.hero, .mq, .edge, .pj__cover, .pat, .avatar, .big-mq').forEach(el => aio.observe(el));
   }
   }
 })();
