@@ -1517,28 +1517,6 @@ html:not(.js) [data-tldr]{display:none}
         </div>
       </article>
     </div>
-
-    <h3 class="more-h" data-reveal>Earlier work</h3>
-    <div class="more">
-      <article class="mc spot" data-reveal style="--d:0s">
-        <h3>RAG Chatbot SaaS Platform</h3>
-        <p>Multi-tenant, white-label RAG chatbots: upload a knowledge base, then embed a live chat widget with one script tag. One Qdrant collection per chatbot keeps tenants apart.</p>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span></div>
-        <a class="lnk" href="https://github.com/rohitarora80905-glitch/rag_chatbot" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-      <article class="mc spot" data-reveal style="--d:.08s">
-        <h3>Stock Price Prediction</h3>
-        <p>A stacked LSTM with temporal attention over price and volume series, with RSI, MACD, Bollinger Band and moving-average features and reusable training and inference pipelines.</p>
-        <div class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">LSTM</span><span class="tag">yfinance</span></div>
-        <a class="lnk" href="https://github.com/rohitarora80905-glitch/stock-predictor" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-      <article class="mc spot" data-reveal style="--d:.16s">
-        <h3>AutoGuard AI</h3>
-        <p>LLM-driven pull-request review that judges and fixes code, learns from past merge outcomes and gates releases on assessed quality and test coverage.</p>
-        <div class="tags"><span class="tag">LLM APIs</span><span class="tag">Docker</span><span class="tag">GitHub</span></div>
-        <a class="lnk" href="https://github.com/ADITYACHHABRA1707/autoguard-ai" target="_blank" rel="noopener">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1767,7 +1745,6 @@ html:not(.js) [data-tldr]{display:none}
   <div class="big-mq" aria-hidden="true"><div class="mq__row"><div class="mq__track" data-mq><span class="f">Let's talk</span><span>Let's build</span><span class="f">Let's talk</span><span>Let's build</span></div></div></div>
   <div class="container foot">
     <span>© 2026 Rohit Arora</span>
-    <span>Plain HTML, CSS and JavaScript · no frameworks</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </section>
@@ -2590,7 +2567,7 @@ html:not(.js) [data-tldr]{display:none}
         draw(-1);
       };
       let deb = 0;
-      src.value = PRESETS.hello;
+      src.value = PRESETS.riff;
       src.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(build, 160); });
       playBtn.addEventListener('click', play);
       $$('[data-preset]', lab).forEach(b => b.addEventListener('click', () => { src.value = PRESETS[b.dataset.preset]; build(); }));
