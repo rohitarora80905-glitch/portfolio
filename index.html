@@ -693,6 +693,52 @@ html:not(.js) #lab{display:none}
 .pj--cta p{font-size:16px;max-width:46ch}
 .pj--cta .pj__links{margin-top:6px;gap:12px}
 .pj--cta .btn svg{width:17px;height:17px}
+/* ---- cover letter ---- */
+.letter{display:flex;flex-direction:column;align-items:center;gap:30px;perspective:1700px}
+.sheet{position:relative;width:min(880px,100%);padding:clamp(26px,5.4vw,68px);border-radius:16px;border:1px solid rgba(255,140,26,.28);background:radial-gradient(120% 60% at 100% 0%,rgba(255,106,0,.14),transparent 62%),linear-gradient(180deg,#151515,#0b0b0b);box-shadow:0 80px 160px -80px rgba(255,90,0,.7),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(33.33% - 1px),rgba(255,255,255,.05) 33.33%,rgba(0,0,0,.45) calc(33.33% + 1px),transparent calc(33.33% + 2px)),linear-gradient(180deg,transparent calc(66.66% - 1px),rgba(255,255,255,.05) 66.66%,rgba(0,0,0,.45) calc(66.66% + 1px),transparent calc(66.66% + 2px))}
+.js .sheet[data-reveal]{opacity:0;transform:rotateX(18deg) translateY(80px) scale(.94);transform-origin:50% 0;transition:opacity 1.1s var(--ease),transform 1.4s var(--ease)}
+.js .sheet[data-reveal].in{opacity:1;transform:none}
+.sheet__edge{position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);transform-origin:left}
+.js .sheet__edge{transform:scaleX(0);transition:transform 1.5s var(--ease) .35s}
+.js .sheet.in .sheet__edge{transform:none}
+.sheet__sheen{position:absolute;top:-20%;bottom:-20%;left:-60%;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,205,150,.11),transparent);transform:skewX(-12deg)}
+.js .sheet__sheen{transition:transform 2s var(--ease) .55s}
+.js .sheet.in .sheet__sheen{transform:translateX(460%) skewX(-12deg)}
+.sheet__head{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 30px;padding-bottom:22px;border-bottom:1px solid var(--line-2)}
+.sheet__name{display:block;font:800 clamp(26px,3.2vw,38px)/1 var(--f-display);letter-spacing:-.04em}
+.sheet__role{display:block;margin-top:10px;font:600 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.sheet__contact{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font:500 12px/1.5 var(--f-mono);font-style:normal;color:var(--muted)}
+.sheet__contact a{transition:color .3s}
+.sheet__contact a:hover{color:var(--amber)}
+.sheet__meta{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:22px;font:500 11.5px var(--f-mono);letter-spacing:.08em;color:var(--dim)}
+.sheet__body{position:relative;margin-top:26px;display:grid;gap:17px;max-width:70ch;font-size:clamp(15.5px,1.25vw,17px);line-height:1.78;color:#e4ddd2}
+.sheet__body p:first-child{font-weight:700;color:var(--ink)}
+.sheet mark{color:var(--ink);background:linear-gradient(transparent 64%,rgba(255,106,0,.45) 64%) no-repeat 0 0/100% 100%;padding:0 .06em}
+.js .sheet mark{background-size:0% 100%;transition:background-size .9s var(--ease);transition-delay:calc(var(--w,0)*9ms + .75s)}
+.js .sheet.in mark{background-size:100% 100%}
+.iw{display:inline-block}
+.js .sheet .iw{opacity:0;transform:translateY(9px);transition:opacity .6s ease,transform .6s var(--ease)}
+.js .sheet .iw.on{opacity:1;transform:none}
+.sheet__sign{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:34px}
+.sheet__yours{display:block;font-size:15px;color:var(--muted)}
+.sheet__sig{position:relative;display:inline-block;margin-top:4px;padding:0 .14em .12em 0;font:italic 400 clamp(38px,4.6vw,56px)/1.15 var(--f-serif);letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js .sheet__sig{clip-path:inset(-20% 100% -40% -5%);transition:clip-path 1.3s var(--ease-io);transition-delay:calc(var(--n,190)*9ms + .6s)}
+.js .sheet.in .sheet__sig{clip-path:inset(-20% -6% -40% -5%)}
+.sheet__sig svg{position:absolute;left:0;bottom:-.02em;width:100%;height:.28em;overflow:visible}
+.sheet__sig path{fill:none;stroke:#ff7a1a;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:420}
+.js .sheet__sig path{stroke-dashoffset:420;transition:stroke-dashoffset 1.1s var(--ease);transition-delay:calc(var(--n,190)*9ms + 1.6s)}
+.js .sheet.in .sheet__sig path{stroke-dashoffset:0}
+.sheet__seal{flex:none;width:clamp(92px,11vw,124px);aspect-ratio:1;transform:rotate(-8deg)}
+.sheet__seal .ring{transform-origin:60px 60px;animation:rot 18s linear infinite}
+.sheet__seal text{font:600 9.4px 'JetBrains Mono',monospace;letter-spacing:.24em;fill:#ffb454}
+.sheet__seal .disc{fill:rgba(255,106,0,.14);stroke:#ff7a1a;stroke-width:1.2}
+.sheet__seal .tick{fill:none;stroke:#ffc06a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.js .sheet__seal{opacity:0;transform:scale(1.9) rotate(-32deg);transition:opacity .35s ease,transform .75s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--n,190)*9ms + 2.1s)}
+.js .sheet.in .sheet__seal{opacity:1;transform:rotate(-8deg)}
+.letter__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.letter__cta .btn svg{width:17px;height:17px}
+.logo{font-size:17px}
 /* ---- 30-second version ---- */
 .dlg{width:min(680px,calc(100vw - 28px));max-height:min(86vh,760px);padding:0;border:1px solid rgba(255,106,0,.4);border-radius:28px;background:radial-gradient(120% 70% at 100% 0%,rgba(255,106,0,.18),transparent 60%),#0c0c0c;color:var(--ink);box-shadow:0 60px 160px -40px rgba(255,90,0,.6);overflow:auto}
 .dlg::backdrop{background:rgba(3,3,3,.82)}
@@ -761,7 +807,6 @@ html:not(.js) #lab{display:none}
 }
 @media (max-width:620px){
   .container{width:calc(100% - 36px)}
-  .logo__text{display:none}
   .stats,.skills,.cgrid{grid-template-columns:1fr}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl{padding-left:34px}.tl::before,.tl__fill{left:7px}.xp__dot{left:-35px;width:16px;height:16px}
@@ -875,6 +920,39 @@ html:not(.js) [data-tldr]{display:none}
   .hero__gl{opacity:1}
   .depth span::before{opacity:0}
 }
+@media (max-width:620px){
+  .sheet{border-radius:14px}
+  .sheet__contact{align-items:flex-start}
+  .sheet__meta{flex-direction:column}
+  .sheet__sign{align-items:center}
+  .letter__cta .btn{flex:1 1 auto}
+  .logo{font-size:16px}
+}
+@media (max-width:360px){
+  .nav .btn--sm{padding:0 14px;gap:7px}
+}
+/* "Save as PDF" prints the letter alone, in black on white */
+@media print{
+  @page{margin:18mm 20mm}
+  html,body{background:#fff !important}
+  body::after,.pre,.cur,.cur-ring,.progress,.nav,.menu,.totop,.toast,.dlg,.sec-ghost,.skip{display:none !important}
+  main>*:not(#letter){display:none !important}
+  #letter{padding:0 !important;overflow:visible !important}
+  #letter .container{width:100% !important}
+  #letter .sec-head,#letter .letter__cta,.sheet__edge,.sheet__sheen,.sheet__seal,.sheet::before{display:none !important}
+  .sheet{width:100% !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:#fff !important;box-shadow:none !important;opacity:1 !important;transform:none !important;overflow:visible !important}
+  .sheet *{color:#111 !important;opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
+  .sheet__head{border-color:#999 !important}
+  .sheet__role,.sheet__meta,.sheet__contact,.sheet__contact *{color:#444 !important}
+  .sheet__body{max-width:none !important;font-size:11.5pt !important;line-height:1.65 !important}
+  .sheet mark{background:none !important}
+  .sheet__sig{background:none !important;-webkit-text-fill-color:#111;clip-path:none !important;font-size:26pt !important}
+  .sheet__sig svg{display:none}
+}
+/* top bar: plain text with no outlined shapes; hero: no grid lines */
+.nav__links{border-color:transparent;background:none}
+.nav .btn--ghost,.nav .btn--ghost:hover{border-color:transparent;background:none}
+.hero::before{content:none}
 </style>
 </head>
 <body>
@@ -893,9 +971,9 @@ html:not(.js) [data-tldr]{display:none}
 
 <header class="nav" id="nav">
   <div class="container nav__in">
-    <a class="logo" href="#top" aria-label="Rohit Arora, back to top"><span class="logo__mark">RA</span><span class="logo__text">Rohit Arora</span></a>
+    <a class="logo" href="#top" aria-label="Rohit Arora, back to top"><span class="logo__text">Rohit Arora</span></a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#edge">Why me</a><a href="#lab">Playground</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#contact">Contact</a>
+      <a href="#edge">Why me</a><a href="#lab">Playground</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#letter">Letter</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav__cta">
       <button class="btn btn--ghost btn--sm nav__quick" type="button" data-tldr><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>30-sec version</button>
@@ -914,7 +992,8 @@ html:not(.js) [data-tldr]{display:none}
   <a href="#patents" style="--i:5"><small>06</small>Patents</a>
   <a href="#skills" style="--i:6"><small>07</small>Skills</a>
   <a href="#education" style="--i:7"><small>08</small>Education</a>
-  <a href="#contact" style="--i:8"><small>09</small>Contact</a>
+  <a href="#letter" style="--i:8"><small>09</small>Cover letter</a>
+  <a href="#contact" style="--i:9"><small>10</small>Contact</a>
   <div class="menu__foot">
     <button type="button" data-tldr>The 30-second version</button>
     <a href="mailto:rohitarora80905@gmail.com" style="align-self:flex-start">rohitarora80905@gmail.com</a>
@@ -1112,7 +1191,7 @@ html:not(.js) [data-tldr]{display:none}
       <article class="ec spot" data-reveal>
         <div class="ec__no">03</div>
         <h3>Trusted with real systems <em>early.</em></h3>
-        <p>I'm in my third year at VIT with a 9.13 CGPA, and I already work part-time and remote for two companies. At Ordis I'm the <b>lead developer</b> on the clinical transcription pipeline.</p>
+        <p>I'm in my third year at VIT with a 9.13 CGPA, and I already work part-time and remote for two companies. At Ordis I'm the <b>lead developer</b> on the clinical transcription pipeline, and I built it stage by stage.</p>
         <div class="roles">
           <div><b>Ordis Healthcare</b><span>Software Engineer (AI/ML) · Dublin</span></div>
           <div><b>iSignTech</b><span>Backend Developer · Bengaluru</span></div>
@@ -1484,7 +1563,7 @@ html:not(.js) [data-tldr]{display:none}
           <div class="xp__meta"><b>May 2026 – Present</b><br>Dublin, Ireland · Remote</div>
         </div>
         <ul>
-          <li><b>Lead developer on the clinical transcription pipeline</b> (FastAPI, MongoDB, Docker, Google Cloud Run) that turns nurses' dictated handovers, progress notes and incident reports into structured clinical JSON.</li>
+          <li><b>Lead developer on the clinical transcription pipeline, which I built stage by stage</b> (FastAPI, MongoDB, Docker, Google Cloud Run): nine stages, with two model calls and deterministic checks around them, that turn nurses' dictated handovers, progress notes and incident reports into structured clinical JSON.</li>
           <li>Built the <b>name-resolution stage</b>: a roster-scoped, six-tier fuzzy and phonetic resolver (RapidFuzz, Soundex/Metaphone, Irish-name repair) that refuses ties and leaves a placeholder, so no name is ever invented.</li>
           <li>Benchmarked Llama 3.2, Llama 3.3-70B, GPT-OSS-20B and Qwen3, then <b>moved inference from self-hosted Ollama to AWS Bedrock</b>: streaming, retries under a time budget, prompt caching with a cache warmer, a circuit breaker and one-line rollback.</li>
           <li>Built a <b>deterministic DSP front-end for Whisper</b> (high-pass filter, Wiener noise suppression, VAD, silence compression with timestamp remapping) that runs 75–180× faster than real time.</li>
@@ -1610,6 +1689,56 @@ html:not(.js) [data-tldr]{display:none}
   </div>
 </section>
 
+<!-- ================= COVER LETTER ================= -->
+<section class="sec sec--tight" id="letter">
+  <div class="sec-ghost" data-parallax=".12" aria-hidden="true">09</div>
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker" data-reveal><i></i>Cover letter</div>
+      <h2 class="sec-title" data-split>A letter to whoever is <em>hiring.</em></h2>
+    </div>
+    <div class="letter">
+      <article class="sheet" id="sheet" data-reveal="sheet" data-tilt="1.6" aria-label="Cover letter">
+        <span class="sheet__edge" aria-hidden="true"></span>
+        <span class="sheet__sheen" aria-hidden="true"></span>
+        <header class="sheet__head">
+          <div>
+            <strong class="sheet__name">Rohit Arora</strong>
+            <span class="sheet__role">Software Engineer · AI-first, not AI-only</span>
+          </div>
+          <address class="sheet__contact">
+            <a href="mailto:rohitarora80905@gmail.com">rohitarora80905@gmail.com</a>
+            <a href="tel:+918769737090">+91 87697 37090</a>
+            <span>Sri Ganganagar, India · UTC+5:30</span>
+          </address>
+        </header>
+        <div class="sheet__meta"><span id="letterDate"></span><span>Re: Software engineering roles, AI/ML first</span></div>
+        <div class="sheet__body" data-ink>
+          <p>Dear hiring team,</p>
+          <p>I am a software engineer with <mark>AI/ML at the core</mark>. I am in the third year of a B.Tech in Computer Science (Data Science) at VIT, with a CGPA of 9.13, and I already work part-time and remotely for Ordis Healthcare in Dublin and iSignTech in Bengaluru.</p>
+          <p>At Ordis I am the <mark>lead developer</mark> on a clinical transcription pipeline, and I built it <mark>stage by stage</mark>: the audio clean-up before Whisper, name detection and matching against the roster, the model's correction and structuring step on AWS Bedrock, the guards that check its output, and the evaluation tool that decides whether a change ships. At iSignTech I built the engine of an AI interview platform, and a part-grading reader that gets <mark>620 of 621</mark> part numbers right on a hard test set with no wrong auto-accepts.</p>
+          <p>What you would get from me is a way of working. <mark>I measure before I ship</mark>, I design for the day the model is wrong, and I say plainly what is not yet proven. I am as comfortable below the API as above it: I have also built a compiler and a real-time voice transport, each in a team of three and each with a patent filed.</p>
+          <p>I am looking for remote work where a wrong answer costs something. If that describes your product, I would be glad to talk.</p>
+        </div>
+        <footer class="sheet__sign">
+          <div>
+            <span class="sheet__yours">Yours sincerely,</span>
+            <span class="sheet__sig">Rohit Arora<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C60 6 120 26 176 14s86-6 120 4"/></svg></span>
+          </div>
+          <svg class="sheet__seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealL" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g class="ring"><text><textPath href="#sealL" textLength="279" lengthAdjust="spacing">BUILD IT · MEASURE IT · PROVE IT · </textPath></text></g><circle class="disc" cx="60" cy="60" r="27"/><path class="tick" d="M48 61l9 9 16-19"/></svg>
+        </footer>
+      </article>
+      <div class="letter__cta" data-reveal>
+        <a class="btn btn--primary" href="mailto:rohitarora80905@gmail.com?subject=Your%20cover%20letter" data-magnetic>Reply by email
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <button class="btn btn--ghost" id="letterPrint" type="button" data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z"/></svg>Save as PDF</button>
+        <a class="btn btn--ghost btn--dl" href="Rohit_Arora_Resume.pdf" download data-magnetic>Résumé
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact">
   <div class="container">
@@ -1659,7 +1788,7 @@ html:not(.js) [data-tldr]{display:none}
     <p class="dlg__lead">I build software where a wrong answer costs something, and I don't ship a change until a test says it's better. I'm a third-year B.Tech student at VIT (CGPA 9.13), working part-time and remote for Ordis Healthcare in Dublin and iSignTech in Bengaluru.</p>
     <div class="dlg__k">Three things to know</div>
     <ol>
-      <li><b>Lead developer on a clinical speech-to-text pipeline.</b> I built its name resolver, the audio front-end for Whisper and the acceptance tool that decides whether a change ships.</li>
+      <li><b>Lead developer on a clinical speech-to-text pipeline, built stage by stage.</b> Audio clean-up before Whisper, name detection and matching, the model step on AWS Bedrock, the guards on its output and the tool that decides whether a change ships.</li>
       <li><b>Part-grading AI for an automotive parts platform.</b> It reads 620 of 621 part numbers on a degraded-scan test set, with zero wrong auto-accepts.</li>
       <li><b>A compiler and a voice transport written from scratch,</b> each in a team of three, with a patent filed from each.</li>
     </ol>
@@ -2094,7 +2223,7 @@ html:not(.js) [data-tldr]{display:none}
       links.forEach(a => a.classList.remove('is-active'));
       const a = map.get(e.target.id); if (a) a.classList.add('is-active');
     }), { rootMargin: '-42% 0px -52% 0px' });
-    ['top', 'impact', 'edge', 'lab', 'work', 'experience', 'patents', 'skills', 'education', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) nio.observe(s); });
+    ['top', 'impact', 'edge', 'lab', 'work', 'experience', 'patents', 'skills', 'education', 'letter', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) nio.observe(s); });
   }
 
   /* ---------- mobile menu ---------- */
@@ -2567,10 +2696,62 @@ html:not(.js) [data-tldr]{display:none}
     if ('IntersectionObserver' in window) { const lio = new IntersectionObserver(es => { if (es[0].isIntersecting) { lio.disconnect(); boot(); } }, { rootMargin: '300px 0px' }); lio.observe(lab); } else boot();
   }
 
+  /* ---------- cover letter: the words settle in one after another, then the signature and the seal ---------- */
+  const sheet = $('#sheet');
+  if (sheet) {
+    const inkRoot = $('[data-ink]', sheet); let inkN = 0;
+    const inkWalk = node => {
+      Array.from(node.childNodes).forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const s = document.createElement('span'); s.className = 'iw'; s.style.setProperty('--i', inkN++); s.textContent = part; frag.appendChild(s);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) { if (c.tagName === 'MARK') c.style.setProperty('--w', inkN); inkWalk(c); }
+      });
+    };
+    if (inkRoot && !reduce) inkWalk(inkRoot);
+    sheet.style.setProperty('--n', inkN);
+    /* once the sheet is revealed, switch the words on in reading order, about one every 9 ms */
+    const inkWords = $$('.iw', sheet);
+    if (inkWords.length) {
+      let inkK = 0, inkT0 = 0, inkStarted = false;
+      const inkStep = now => {
+        if (!inkT0) inkT0 = now;
+        const upTo = Math.min(inkWords.length, Math.floor((now - inkT0) / 9) + 1);
+        while (inkK < upTo) inkWords[inkK++].classList.add('on');
+        if (inkK < inkWords.length) requestAnimationFrame(inkStep);
+      };
+      const inkGo = () => { if (inkStarted || !sheet.classList.contains('in')) return; inkStarted = true; setTimeout(() => requestAnimationFrame(inkStep), 400); };
+      if ('MutationObserver' in window) new MutationObserver(inkGo).observe(sheet, { attributes: true, attributeFilter: ['class'] });
+      else inkWords.forEach(w => w.classList.add('on'));
+      inkGo();
+    }
+    const dateEl = $('#letterDate');
+    if (dateEl) { try { dateEl.textContent = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch (e) {} }
+    const printBtn = $('#letterPrint');
+    if (printBtn) printBtn.addEventListener('click', () => {
+      const t = document.title, back = () => { document.title = t; window.removeEventListener('afterprint', back); };
+      document.title = 'Rohit Arora - Cover letter'; window.addEventListener('afterprint', back); window.print();
+    });
+  }
+
+  /* ---------- tapping the email address in the contact grid copies it ---------- */
+  $$('.cgrid a[href^="mailto:"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const mail = a.getAttribute('href').replace(/^mailto:/, '').split('?')[0], r = a.getBoundingClientRect();
+    const done = ok => { say(ok ? 'Email address copied' : mail); if (ok) burst(r.left + r.width / 2, r.top + r.height / 2); };
+    const viaTextarea = () => { const ta = document.createElement('textarea'); ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (err) {} ta.remove(); done(ok); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(() => done(true), viaTextarea); else viaTextarea();
+  }));
+
   /* ---------- pause looping animations while their block is off screen ---------- */
   if ('IntersectionObserver' in window) {
     const aio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '160px 0px' });
-    $$('.hero, .mq, .edge, .pj__cover, .pat, .avatar, .big-mq').forEach(el => aio.observe(el));
+    $$('.hero, .mq, .edge, .pj__cover, .pat, .sheet, .avatar, .big-mq').forEach(el => aio.observe(el));
   }
   }
 })();
